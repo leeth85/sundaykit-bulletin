@@ -1,0 +1,395 @@
+{
+  "church": {
+    "slug": "beth-eden",
+    "name": "Beth Eden United Methodist Church",
+    "shortName": "Beth Eden UMC",
+    "themeColor": "#284734",
+    "themeColorDark": "#1d3526",
+    "address": "3201 Huffman Blvd., Rockford, IL 61103",
+    "phone": "815.877.9237",
+    "phoneHref": "tel:8158779237",
+    "website": "bethedenumcrockford.org",
+    "websiteHref": "https://bethedenumcrockford.org",
+    "email": "bethedenumc@gmail.com",
+    "facebook": "Beth Eden United Methodist Church",
+    "mission": "To make disciples of Jesus Christ for the transformation of the world.",
+    "vision": "To form disciples of Jesus Christ who, empowered by the Holy Spirit, love boldly, serve joyfully, and lead courageously in local communities and worldwide connections.",
+    "visitorNote": "Happy Thanksgiving! If you've come as a visitor, we hope that you'll leave as a friend.",
+    "welcomeNote": "Welcome! We are glad that you are here. Please use the time before worship to prepare your heart and mind in the presence of God. In this place, we put all lesser claims upon us aside and concentrate on the One who gives us Life. We pray that in our time together, you will be touched by the presence of God. Come; let us worship together."
+  },
+  "settings": {
+    "plan": "free",
+    "adminPin": "1234",
+    "showPrayers": true,
+    "showGiving": true,
+    "showAttendance": true,
+    "showPoweredBy": true
+  },
+  "service": {
+    "date": "November 22, 2026",
+    "season": "CHRIST THE KING · THANKSGIVING",
+    "occasion": "Thanksgiving Sunday & Christ the King Sunday",
+    "sermonTitle": "Grace Given, Grace Planted",
+    "preacher": "Rev. Sarah Hong",
+    "scriptureRef": "Psalm 91:12-15 & Ecclesiastes 12:13",
+    "scriptureReader": "Tina Bolger",
+    "worshipTimeBadge": "10:00 AM",
+    "timeSummary": "9:00 AM Adult Sunday School · 10:00 AM Worship"
+  },
+  "scriptures": [
+    {
+      "reference": "Psalm 91:12-15",
+      "verses": [
+        { "num": "12", "text": "The righteous will flourish like a palm tree, they will grow like a cedar of Lebanon;" },
+        { "num": "13", "text": "planted in the house of the Lord, they will flourish in the courts of our God." },
+        { "num": "14", "text": "They will still bear fruit in old age, they will stay fresh and green," },
+        { "num": "15", "text": "proclaiming, “The Lord is upright; God is my Rock, and there is no wickedness in God.”" }
+      ]
+    },
+    {
+      "reference": "Ecclesiastes 12:13",
+      "verses": [
+        {
+          "num": "13",
+          "text": "Now all has been heard; here is the conclusion of the matter: Fear God and keep God’s commandments, for this is the duty of all humankind."
+        }
+      ]
+    }
+  ],
+  "worshipOrder": [
+    {
+      "title": "Welcome, Announcements & Passing the Peace",
+      "leader": "Tina Bolger"
+    },
+    {
+      "title": "Prelude",
+      "detail": "“How Firm a Foundation” — arr. K. Renfrow"
+    },
+    {
+      "title": "Beth Eden’s Breakthrough Prayer",
+      "leader": "Led by Tina Bolger",
+      "unison": "Dear God, Beth Eden has been your cornerstone church. Now break through this invisible wall that seems to surround us. Open our hearts to the pathway leading us forward. We listen for your directions to help us move courageously and boldly into the future, where new possibilities await. We trust You and Your promises to do more than we could ever ask or imagine. In Jesus’ name. Amen."
+    },
+    {
+      "title": "Opening Praise",
+      "detail": "“We Gather Together” (Vs. 1 & 2) · UMH #131",
+      "leader": "Led by Dixie Hoffman & Teri Zimmerman",
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Call to Worship",
+      "leader": "Tina Bolger",
+      "stand": true,
+      "responsive": [
+        { "role": "L", "text": "Give thanks to God, for God is good." },
+        { "role": "C", "text": "God’s mercy is everlasting." },
+        { "role": "L", "text": "Come; let us praise God joyfully." },
+        { "role": "C", "text": "Let us come to God with thanksgiving." },
+        {
+          "role": "L",
+          "text": "For human life; for talking and moving and thinking together; for common hopes and hardships shared from birth until dying."
+        },
+        {
+          "role": "C",
+          "text": "Thank you, God for blessing us with the gifts of life, church and family."
+        },
+        {
+          "role": "L",
+          "text": "We pray all this, O God, in Jesus’ name, who taught us to pray, saying…"
+        },
+        {
+          "role": "All",
+          "text": "Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation, but deliver us from evil. For thine is the kingdom, and the power, and the glory, forever. Amen."
+        }
+      ]
+    },
+    {
+      "title": "Reinstating Membership",
+      "detail": "Susan Marie Plock-Alderman & Diane Arnold",
+      "leader": "Membership Committee"
+    },
+    {
+      "title": "Response Song",
+      "detail": "“Crown Him with Many Crowns” (V. 1, 2 & 4) · UMH #327",
+      "leader": "Led by Teri Zimmerman & Dixie Hoffman",
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "Unison Prayer for Christ the King Sunday",
+      "leader": "Led by Tina Bolger",
+      "unison": "God of Eternity, we stand with the courage of those who insisted, even in perilous times, that not even the most powerful rulers of this earth hold our eternal destiny in their hands. We are secure in Christ, whose reign is just, whose power is limitless, and whose love is unfathomable. God of Eternity, we join the chorus of saints who declare that Christ is our King. Amen."
+    },
+    {
+      "title": "Children’s Message",
+      "leader": "Barb Stenger"
+    },
+    {
+      "title": "Offering Invitation",
+      "leader": "Pastor Sarah"
+    },
+    {
+      "title": "Offertory",
+      "detail": "“Jesus, I Am Resting, Resting” — arr. K. Renfrow"
+    },
+    {
+      "title": "*Doxology",
+      "detail": "“Give Thanks” (Refrain Only) · TFWS #2036",
+      "leader": "Led by Dixie Hoffman & Teri Zimmerman",
+      "stand": true,
+      "unison": "Give thanks with a grateful heart, Give thanks to the Holy One, Give thanks because He’s given Jesus Christ, His Son. Give Thanks, Give Thanks.",
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Offering Dedication Prayer",
+      "leader": "Tina Bolger",
+      "stand": true
+    },
+    {
+      "title": "Confession of Sins, Assurance of Pardon, Joys & Concerns & Pastoral Prayer",
+      "leader": "Pastor Sarah"
+    },
+    {
+      "title": "Music of Ministry",
+      "detail": "“Great Is the Lord” by Michael W. & Deborah D. Smith",
+      "leader": "Chancel Choir (Director & Accompanist: Cathy Smith)"
+    },
+    {
+      "title": "Scripture",
+      "detail": "Psalm 91:12-15 & Ecclesiastes 12:13",
+      "leader": "Tina Bolger",
+      "jumpTab": "sermon",
+      "jumpLabel": "Read ›"
+    },
+    {
+      "title": "Sermon",
+      "detail": "“Grace Given, Grace Planted”",
+      "leader": "Rev. Sarah Hong",
+      "jumpTab": "sermon",
+      "jumpLabel": "Sermon ›"
+    },
+    {
+      "title": "*Closing Hymn",
+      "detail": "“Now Thank We All Our God” · UMH #102",
+      "leader": "Led by Dixie Hoffman & Teri Zimmerman",
+      "stand": true,
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Benediction",
+      "stand": true,
+      "responsive": [
+        { "role": "L", "text": "Thanksgiving is not just a time of feasting and family." },
+        { "role": "C", "text": "It is a time for us to focus on the joy of the Lord." },
+        { "role": "L", "text": "Anxiety and fear lead to illness." },
+        { "role": "C", "text": "Giving thanks to God leads to peace, patience and hope." },
+        {
+          "role": "L",
+          "text": "Sisters and brothers, then go in peace to love and serve the Lord and our neighbors, knowing that the grace of our Lord Jesus Christ, the love of God and the power of the Holy Spirit go with you."
+        },
+        { "role": "C", "text": "So be it! Alleluia!" }
+      ]
+    },
+    {
+      "title": "*Postlude",
+      "detail": "“Crown Him with Many Crowns” — arr. K. Renfrow",
+      "stand": true
+    }
+  ],
+  "hymns": [
+    {
+      "slot": "Opening Praise",
+      "title": "We Gather Together",
+      "hymnal": "UMH #131 · Verses 1 & 2",
+      "leaders": "Led by Dixie Hoffman & Teri Zimmerman",
+      "lyrics": "1. We gather together to ask the Lord’s blessing;\nhe chastens and hastens his will to make known.\nThe wicked oppressing now cease from distressing.\nSing praises to his name; he forgets not his own.\n\n2. Beside us to guide us, our God with us joining,\nordaining, maintaining his kingdom divine;\nso from the beginning the fight we were winning;\nthou, Lord, wast at our side, all glory be thine!"
+    },
+    {
+      "slot": "Response Song",
+      "title": "Crown Him with Many Crowns",
+      "hymnal": "UMH #327 · Verses 1, 2 & 4",
+      "leaders": "Led by Teri Zimmerman & Dixie Hoffman",
+      "lyrics": "1. Crown him with many crowns, the Lamb upon his throne.\nHark! how the heavenly anthem drowns all music but its own.\nAwake, my soul, and sing of him who died for thee,\nand hail him as thy matchless King through all eternity.\n\n2. Crown him the Lord of life, who triumphed o’er the grave,\nand rose victorious in the strife for those he came to save.\nHis glories now we sing, who died, and rose on high,\nwho died eternal life to bring, and lives that death may die.\n\n4. Crown him the Lord of love; behold his hands and side,\nthose wounds, yet visible above, in beauty glorified.\nAll hail, Redeemer, hail! For thou hast died for me;\nthy praise and glory shall not fail throughout eternity."
+    },
+    {
+      "slot": "Doxology",
+      "title": "Give Thanks (Refrain Only)",
+      "hymnal": "TFWS #2036",
+      "leaders": "Led by Dixie Hoffman & Teri Zimmerman",
+      "lyrics": "Give thanks with a grateful heart,\nGive thanks to the Holy One,\nGive thanks because He’s given Jesus Christ, His Son.\nGive Thanks, Give Thanks."
+    },
+    {
+      "slot": "Music of Ministry",
+      "title": "Great Is the Lord",
+      "hymnal": "by Michael W. & Deborah D. Smith",
+      "leaders": "Chancel Choir (Director & Accompanist: Cathy Smith)",
+      "lyrics": "Special choral ministry by the Chancel Choir."
+    },
+    {
+      "slot": "Closing Hymn",
+      "title": "Now Thank We All Our God",
+      "hymnal": "UMH #102",
+      "leaders": "Led by Dixie Hoffman & Teri Zimmerman",
+      "lyrics": "1. Now thank we all our God, with heart and hands and voices,\nwho wondrous things has done, in whom this world rejoices;\nwho from our mothers’ arms has blessed us on our way\nwith countless gifts of love, and still is ours today.\n\n2. O may this bounteous God through all our life be near us,\nwith ever joyful hearts and blessed peace to cheer us;\nand keep us still in grace, and guide us when perplexed;\nand free us from all ills, in this world and the next.\n\n3. All praise and thanks to God the Father now be given,\nthe Son, and him who reigns with them in highest heaven;\nthe one eternal God, whom earth and heaven adore;\nfor thus it was, is now, and shall be evermore."
+    }
+  ],
+  "weeklySchedule": [
+    {
+      "day": "SUNDAY 11/22/2026",
+      "subtitle": "Christ the King Sunday · Thanksgiving Sunday",
+      "items": [
+        "9:00 AM — Adult Sunday School / Bible Study",
+        "10:00 AM — Worship Service (Choir Sings)",
+        "3:00 PM — Ecumenical Gathering @ Beth Eden"
+      ]
+    },
+    {
+      "day": "TUESDAY 11/24/2026",
+      "items": ["9:30 AM — Prayer Meeting"]
+    },
+    {
+      "day": "WEDNESDAY 11/25/2026",
+      "items": ["No Men’s Group"]
+    },
+    {
+      "day": "THURSDAY 11/26/2026",
+      "items": ["Thanksgiving Day"]
+    },
+    {
+      "day": "SATURDAY 11/28/2026",
+      "items": ["11:00 AM — Spencer Lafferty’s Celebration of Life (Lunch at noon in Eden Cafe)"]
+    },
+    {
+      "day": "SUNDAY 11/29/2026",
+      "subtitle": "1st Sunday of Advent",
+      "items": [
+        "9:00 AM — Adult Sunday School / Bible Study",
+        "10:00 AM — Worship Service"
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "title": "Four-Week Advent Bible Study",
+      "body": "Barb Stenger is starting a small group four-week Advent Bible study using “Who Needs Christmas” by Andy Stanley. Order your book from Amazon (or see Barb to place an order). Meets Mondays at 10:00 AM at Barb’s house."
+    },
+    {
+      "title": "Journey to Bethlehem: Follow the Star",
+      "body": "Saturday, December 5, 2026 from 1:00 PM to 4:30 PM in the Fellowship Hall of Beth Eden. Don’t forget to sign up for a part or help behind the scenes! Also, a Holy Family is needed!"
+    },
+    {
+      "title": "The Christmas Shop (Children & Youth)",
+      "body": "Saturday, Dec. 12th, 10:00 AM–2:00 PM at Beth Eden UMC Fellowship Hall. We need to fill tables for the shop! Check your closets and drawers for gently used or new items to donate."
+    },
+    {
+      "title": "Christmas Angel Tree",
+      "body": "The Christmas Angel Tree is up in the narthex. This year we will collect presents for Savannah, Scott & their two children (stories shared by Jessica & Rhonda Burright). Pick one or two tags and bring wrapped gift(s) under the tree before Dec. 20th."
+    },
+    {
+      "title": "Holiday Mission 1: Rosecrance Ministry",
+      "body": "Partnering with Chaplain Rev. Chris Druce-Jones to support those struggling with substance abuse and mental health. Seeking new/gently used Bibles, devotionals (Jesus Calling, Our Daily Bread, Upper Room), or monetary donations. Checks payable to “Rosecrance Foundation” (memo: For Spiritual Care Resources) to 3815 Harrison Ave., Rockford, IL 61108 or in a special offering envelope."
+    },
+    {
+      "title": "Holiday Mission 2: Voices of Inspiration",
+      "body": "3112 N. Rockton Ave., Rockford, IL 61103 serves 350–500 people weekly. Donate non-expired, non-homemade food items and new hygiene items (drop off Tue/Thu 12:30–4:30 PM or use our food pantry cart marked “for VOI”), or write a check to “Voices of Inspiration”. Questions? Contact Vivian Lott (director) at 309-361-5578."
+    },
+    {
+      "title": "Rockford Choral Union — Handel’s “Messiah”",
+      "body": "Saturday, Nov. 28th and Sunday, Nov. 29th at 3:00 PM at Emmanuel Lutheran Church (920 3rd Ave., Rockford). An offering will be received."
+    },
+    {
+      "title": "Church Office Update (Starting Dec. 1st)",
+      "body": "Pastor Sarah will use the office right next to the conference room, and the finance committee will use the old pastor’s office (3rd floor, next to the church office) for their ongoing work."
+    }
+  ],
+  "thankYous": [
+    "Thank you to the Trustees and others for nice landscaping outside (lawns & yard of Beth Eden).",
+    "Thank you to all who clean up Beth Eden every week since October 8th.",
+    "Thank you to Tina Bolger and Nancy Todora for washing and cleaning all costumes & etc. for the upcoming Journey to Bethlehem.",
+    "Thank you to Denny Berschneider, Moe Emery and Scott Hoffman for cleaning and dehumidifying the costume closet.",
+    "Thank you to Lisa Jepsen for the Thanksgiving decoration done on Nov. 15th."
+  ],
+  "worshipTeams": {
+    "thisWeekLabel": "This Week · Nov 22, 2026",
+    "thisWeek": [
+      { "role": "Worship Leader", "name": "Rev. Sarah Hong" },
+      { "role": "Liturgist", "name": "Tina Bolger" },
+      { "role": "Greeter", "name": "Gary Reiken" },
+      { "role": "Ushers", "name": "Dan Todora" }
+    ],
+    "nextWeekLabel": "Next Week · Nov 29, 2026",
+    "nextWeek": [
+      { "role": "Worship Leader", "name": "Rev. Sarah Hong" },
+      { "role": "Liturgist", "name": "Kim Emery" },
+      { "role": "Greeter", "name": "Deb Wilson" },
+      { "role": "Ushers", "name": "Dan Todora, Wayne & Diane Young" }
+    ]
+  },
+  "celebrations": {
+    "birthdays": [
+      { "name": "Brett Russell", "date": "November 23rd" },
+      { "name": "Asliyah Holmes", "date": "November 26th" },
+      { "name": "Darlene Haselton", "date": "November 27th" }
+    ],
+    "anniversaries": "None this week"
+  },
+  "prayers": {
+    "healing": [
+      "Ken Sanders",
+      "Shirley Tudor",
+      "Mason Manning",
+      "Anita Collingwood",
+      "Blake Smith",
+      "Ray Covert",
+      "Nancy Todora",
+      "Lois Johnson",
+      "Bob & Peggy McWilliams",
+      "Lois (Gary Rieken's sister)",
+      "Judy (Kathy Berschneider's sister)",
+      "Baby Elena Caitlin Naramore (Debbie White's great-granddaughter)",
+      "Tracy (Kris Schach's niece)",
+      "Dave Kempfer"
+    ],
+    "sympathy": [
+      "Family of Spencer Lafferty — Celebration of Life is Sat. Nov. 28th at 11:00 AM with lunch at noon in Eden Cafe. If you can bring a dish, please contact Barb Stenger.",
+      "Alisha (Tina Bolger's friend)"
+    ],
+    "assistedLiving": [
+      "Elois Lohlheim (Shirley Bombards' sister)",
+      "Brian & Gloriann Damon",
+      "Herb Johnson",
+      "Jean Steckling",
+      "Mike Scott",
+      "Angie White"
+    ]
+  },
+  "attendance": {
+    "date": "November 15, 2026",
+    "worship": 43,
+    "sundaySchoolTeachers": 2,
+    "sundaySchoolStudents": 9
+  },
+  "giving": {
+    "date": "November 15, 2026",
+    "items": [
+      { "label": "General Fund", "amount": "$1,540.00" },
+      { "label": "Missions", "amount": "$175.00" },
+      { "label": "Building Maintenance (Trustees)", "amount": "$15.00" },
+      { "label": "Memorials (Peterson)", "amount": "$25.00" }
+    ],
+    "total": "$1,755.00"
+  },
+  "staff": [
+    { "role": "Pastor", "name": "Rev. Sarah H. Hong" },
+    { "role": "Secretary", "name": "Pamela True" },
+    { "role": "Custodian", "name": "Ray Covert" },
+    { "role": "Worship Musician", "name": "Erica Kessler" },
+    { "role": "Choir Director", "name": "Cathy Smith" },
+    { "role": "Director of Children’s Ministry", "name": "Barb Stenger" },
+    { "role": "Nursery Care Provider", "name": "Jessica Burright" },
+    { "role": "Photographer", "name": "Joan McCarty" }
+  ]
+}

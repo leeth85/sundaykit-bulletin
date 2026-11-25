@@ -1,0 +1,11 @@
+{
+  "defaultChurch": "beth-eden",
+  "churches": [
+    {
+      "slug": "beth-eden",
+      "name": "Beth Eden United Methodist Church",
+      "city": "Rockford, IL",
+      "plan": "free"
+    }
+  ]
+}

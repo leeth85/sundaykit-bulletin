@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>Digital Church Bulletin</title>
+  <meta name="theme-color" content="#284734" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="top-header">
+      <div class="font-controls" aria-label="Text size controls">
+        <button id="fontDownBtn" class="icon-pill" title="Smaller text" aria-label="Decrease text size">A-</button>
+        <button id="fontUpBtn" class="icon-pill" title="Larger text" aria-label="Increase text size">A+</button>
+      </div>
+
+      <div class="header-brand">
+        <div class="brand-row">
+          <span class="cross-flame" aria-hidden="true"><i class="fa-solid fa-fire-flame-curved"></i></span>
+          <span id="headerChurchName" class="brand-name">Loading...</span>
+        </div>
+        <div id="headerDate" class="header-date"></div>
+      </div>
+
+      <button id="openAdminBtn" class="admin-pill" aria-label="Open Pastor Admin">
+        <i class="fa-solid fa-pen-to-square"></i> Admin
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- Error Banner (shown only if unknown ?church= slug) -->
+      <div id="loadErrorBanner" class="card hidden" style="border-color: var(--accent); background: var(--accent-soft);">
+        <h3 style="color: var(--accent);">Church Bulletin Not Found</h3>
+        <p id="loadErrorText" style="font-size: 0.86rem; margin-top: 6px;"></p>
+      </div>
+
+      <!-- HOME TAB -->
+      <section id="tab-home" class="tab-panel active">
+        <!-- Hero Sermon Card -->
+        <div class="hero-card">
+          <div id="heroSeason" class="season-badge"></div>
+          <div id="heroOccasion" class="hero-occasion"></div>
+          <h1 id="heroTitle" class="hero-title"></h1>
+          <div id="heroScripture" class="hero-scripture"></div>
+          <div id="heroPreacher" class="hero-preacher"></div>
+          <div class="hero-actions">
+            <button class="hero-btn" data-jump="sermon">
+              <i class="fa-solid fa-book-bible"></i> Read Scripture
+            </button>
+            <button class="hero-btn hero-btn-outline" data-jump="hymns">
+              <i class="fa-solid fa-music"></i> Hymns
+            </button>
+          </div>
+        </div>
+
+        <!-- PWA Install Banner -->
+        <div id="pwaBanner" class="pwa-banner">
+          <div class="pwa-text">
+            <strong>Save Bulletin to Your Phone</strong>
+            <span>Open next Sunday in 1 tap — no QR code needed!</span>
+          </div>
+          <div class="pwa-actions">
+            <button id="howToAddBtn" class="pwa-btn">How to Add</button>
+            <button id="dismissPwaBtn" class="pwa-close" aria-label="Dismiss">&times;</button>
+          </div>
+        </div>
+
+        <!-- Welcome Quote -->
+        <div class="welcome-strip" id="welcomeStrip"></div>
+
+        <!-- Order of Worship Card -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2><i class="fa-solid fa-church"></i> Order of Worship</h2>
+            <span id="worshipTimeBadge" class="muted-tag">10:00 AM</span>
+          </div>
+          <p class="liturgy-legend">
+            *Stand if it is comfortable to do so. <strong>Bold type</strong> indicates reading aloud by congregation.
+          </p>
+          <div id="worshipOrderList" class="worship-list"></div>
+          <div id="visitorWelcomeBox" class="visitor-box"></div>
+        </div>
+
+        <!-- Announcements Preview -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2><i class="fa-solid fa-bullhorn"></i> Highlights This Week</h2>
+            <button class="text-link-btn" data-jump="news">See All &rsaquo;</button>
+          </div>
+          <div id="homeAnnouncementsPreview" class="preview-list"></div>
+        </div>
+
+        <!-- Church Info & Contact Card -->
+        <div class="card church-info-card">
+          <h2 id="infoChurchName"></h2>
+          <p id="infoAddress" class="info-line"></p>
+          <p id="infoSchedule" class="info-line"></p>
+          <div class="contact-chips">
+            <a id="infoPhoneLink" href="#" class="contact-chip"><i class="fa-solid fa-phone"></i> <span id="infoPhoneText"></span></a>
+            <a id="infoEmailLink" href="#" class="contact-chip"><i class="fa-solid fa-envelope"></i> Email</a>
+            <a id="infoWebLink" href="#" target="_blank" rel="noopener" class="contact-chip"><i class="fa-solid fa-globe"></i> Website</a>
+          </div>
+          <div class="mission-box">
+            <div class="mission-label">Mission</div>
+            <p id="infoMission"></p>
+          </div>
+        </div>
+
+        <!-- Free Tier Branding Footer -->
+        <footer id="poweredByFooter" class="powered-footer">
+          <span>Powered by <strong>SundayKit</strong></span>
+          <span class="powered-sub">Free Edition · Digital tools for local churches</span>
+        </footer>
+      </section>
+
+      <!-- SERMON TAB -->
+      <section id="tab-sermon" class="tab-panel">
+        <div class="section-intro">
+          <span class="eyebrow">Today’s Word</span>
+          <h2 id="sermonTabTitle"></h2>
+          <p id="sermonTabMeta" class="muted-meta"></p>
+        </div>
+
+        <div id="scriptureCardsContainer"></div>
+
+        <div class="card note-pad-card">
+          <div class="card-header-row">
+            <h3><i class="fa-solid fa-pen"></i> My Sermon Notes</h3>
+            <span id="notesSavedBadge" class="saved-badge">Saved on phone</span>
+          </div>
+          <textarea
+            id="personalNotesInput"
+            rows="6"
+            placeholder="Jot down a thought, verse, or prayer from today’s sermon (saved privately on your phone)..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- HYMNS TAB -->
+      <section id="tab-hymns" class="tab-panel">
+        <div class="section-intro">
+          <span class="eyebrow">Worship in Song</span>
+          <h2>Hymns &amp; Worship Lyrics</h2>
+          <p class="muted-meta">Tap A+ at the top anytime for larger print.</p>
+        </div>
+        <div id="hymnsContainer"></div>
+      </section>
+
+      <!-- NEWS TAB -->
+      <section id="tab-news" class="tab-panel">
+        <div class="section-intro">
+          <span class="eyebrow">Church Life</span>
+          <h2>This Week &amp; Announcements</h2>
+        </div>
+
+        <div class="card">
+          <h3><i class="fa-regular fa-calendar-days"></i> <span id="weeklyScheduleHeading">This Week</span></h3>
+          <div id="weeklyScheduleContainer" class="schedule-list"></div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-bullhorn"></i> Announcements &amp; Missions</h3>
+          <div id="fullAnnouncementsContainer" class="announcements-list"></div>
+        </div>
+
+        <div class="card thankyou-card">
+          <h3><i class="fa-solid fa-heart"></i> Thank You!</h3>
+          <ul id="thankYouList" class="thankyou-list"></ul>
+        </div>
+      </section>
+
+      <!-- FAMILY / CARE TAB -->
+      <section id="tab-family" class="tab-panel">
+        <div class="section-intro">
+          <span class="eyebrow">Community &amp; Care</span>
+          <h2>Church Family</h2>
+        </div>
+
+        <!-- Prayers Card (Toggleable in Admin for Privacy) -->
+        <div id="prayersSectionCard" class="card">
+          <div class="card-header-row">
+            <h3><i class="fa-solid fa-hands-praying"></i> In Our Thoughts &amp; Prayers</h3>
+          </div>
+          <div id="prayersContainer"></div>
+        </div>
+
+        <!-- Worship Teams -->
+        <div class="card">
+          <h3><i class="fa-solid fa-people-group"></i> Worship Teams</h3>
+          <div id="worshipTeamsContainer" class="teams-grid"></div>
+        </div>
+
+        <!-- Birthdays & Anniversaries -->
+        <div class="card">
+          <h3><i class="fa-solid fa-cake-candles"></i> Birthdays &amp; Anniversaries</h3>
+          <div id="celebrationsContainer"></div>
+        </div>
+
+        <!-- Attendance & Giving (Toggleable in Admin for Privacy) -->
+        <div id="statsSectionCard" class="card">
+          <h3><i class="fa-solid fa-chart-simple"></i> Attendance &amp; Giving</h3>
+          <div id="statsContainer"></div>
+        </div>
+
+        <!-- Staff -->
+        <div class="card">
+          <h3><i class="fa-solid fa-id-badge"></i> Church Staff</h3>
+          <div id="staffContainer" class="staff-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="home">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="sermon">
+        <i class="fa-solid fa-book-bible"></i>
+        <span>Sermon</span>
+      </button>
+      <button class="nav-item" data-tab="hymns">
+        <i class="fa-solid fa-music"></i>
+        <span>Hymns</span>
+      </button>
+      <button class="nav-item" data-tab="news">
+        <i class="fa-solid fa-newspaper"></i>
+        <span>News</span>
+      </button>
+      <button class="nav-item" data-tab="family">
+        <i class="fa-solid fa-heart"></i>
+        <span>Family</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PWA Instructions Modal -->
+  <div id="pwaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Save Bulletin to Your Phone</h3>
+        <button class="modal-close" data-close-modal="pwaModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pwa-step-box">
+          <h4><i class="fa-brands fa-apple"></i> iPhone / iPad (Safari)</h4>
+          <ol>
+            <li>Tap the <strong>Share</strong> icon (square with arrow up) at the bottom.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong> in the top-right corner.</li>
+          </ol>
+        </div>
+        <div class="pwa-step-box">
+          <h4><i class="fa-brands fa-android"></i> Android (Chrome)</h4>
+          <ol>
+            <li>Tap the <strong>Menu</strong> icon (three dots) in the top-right.</li>
+            <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+            <li>Tap <strong>Add</strong> to confirm.</li>
+          </ol>
+        </div>
+        <button class="primary-btn full-width" data-close-modal="pwaModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASTOR ADMIN MODAL -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <div>
+          <h3>Pastor Quick Admin</h3>
+          <p class="modal-subtitle">Update next Sunday’s bulletin in 2 minutes</p>
+        </div>
+        <button class="modal-close" data-close-modal="adminModal">&times;</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinGate" class="modal-body">
+        <div class="pin-box">
+          <label for="adminPinInput">Enter Pastor PIN</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" placeholder="Demo PIN: 1234" />
+          <p id="pinErrorMsg" class="error-text hidden">Incorrect PIN. Try 1234 for this demo.</p>
+          <button id="unlockAdminBtn" class="primary-btn full-width">Unlock Editor</button>
+          <p class="demo-hint">Demo PIN is <strong>1234</strong> — try editing anything and see it update live!</p>
+        </div>
+      </div>
+
+      <!-- Admin Form Body (Full Tabbed Editor) -->
+      <div id="adminEditorBody" class="modal-body admin-body-wrap hidden">
+        <!-- Admin Sub-Tabs -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="basics">Basics</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="worship">Worship</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="word">Word &amp; Hymns</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="news">News</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="family">Family</button>
+        </div>
+
+        <div class="admin-scroll-area">
+          <!-- TAB 1: BASICS -->
+          <div id="admin-pane-basics" class="admin-pane active">
+            <div class="admin-section">
+              <h4>This Sunday’s Basics</h4>
+              <label>Sunday Date <input id="editDate" type="text" /></label>
+              <label>Liturgical Season Badge <input id="editSeason" type="text" /></label>
+              <label>Occasion Subtitle <input id="editOccasion" type="text" /></label>
+              <label>Sermon Title <input id="editSermonTitle" type="text" /></label>
+              <label>Preacher <input id="editPreacher" type="text" /></label>
+              <label>Scripture Reference <input id="editScriptureRef" type="text" /></label>
+              <label>Sunday Service Times <input id="editTimeSummary" type="text" /></label>
+            </div>
+            <div class="admin-section">
+              <h4>Welcome &amp; Visitor Notes</h4>
+              <label>Top Welcome Message <textarea id="editWelcomeNote" rows="3"></textarea></label>
+              <label>Bottom Visitor Note <textarea id="editVisitorNote" rows="2"></textarea></label>
+            </div>
+            <div class="upsell-box">
+              <div class="upsell-badge">PRO &amp; ALL-IN-ONE ADD-ONS</div>
+              <p class="upsell-lead">Too busy to edit every Saturday?</p>
+              <ul class="upsell-list">
+                <li><i class="fa-solid fa-lock"></i> <strong>PDF-to-Web Done-For-You ($29/mo)</strong> — Just email your Friday PDF</li>
+                <li><i class="fa-solid fa-lock"></i> <strong>Visitor Welcoming &amp; Connect Card ($49/mo)</strong> — 4-week follow-up + Prayer inbox</li>
+                <li><i class="fa-solid fa-lock"></i> <strong>Past Bulletins Archive &amp; Custom Logo</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- TAB 2: ORDER OF WORSHIP -->
+          <div id="admin-pane-worship" class="admin-pane">
+            <div class="admin-tip">
+              Edit any item below — including <strong>Call to Worship</strong>, <strong>Breakthrough Prayer</strong>, <strong>Unison Prayer</strong>, and <strong>Benediction</strong>. For responsive readings, write one line per speaker starting with <code>L:</code>, <code>C:</code>, or <code>All:</code>.
+            </div>
+            <div id="adminWorshipList" class="admin-card-list"></div>
+            <button id="addWorshipItemBtn" type="button" class="secondary-btn full-width">+ Add Worship Order Item</button>
+          </div>
+
+          <!-- TAB 3: SCRIPTURE & HYMNS -->
+          <div id="admin-pane-word" class="admin-pane">
+            <div class="admin-section">
+              <h4>Scripture Readings</h4>
+              <p class="field-hint">Format each verse on a new line as <code>12 Verse text...</code></p>
+              <div id="adminScriptureList" class="admin-card-list"></div>
+              <button id="addScriptureBtn" type="button" class="secondary-btn full-width">+ Add Scripture Passage</button>
+            </div>
+            <div class="admin-section">
+              <h4>Hymns &amp; Worship Lyrics</h4>
+              <div id="adminHymnList" class="admin-card-list"></div>
+              <button id="addHymnBtn" type="button" class="secondary-btn full-width">+ Add Hymn / Song</button>
+            </div>
+          </div>
+
+          <!-- TAB 4: NEWS, SCHEDULE & THANK YOUS -->
+          <div id="admin-pane-news" class="admin-pane">
+            <div class="admin-section">
+              <h4>This Week’s Schedule</h4>
+              <p class="field-hint">Enter one event per line inside each day.</p>
+              <div id="adminScheduleList" class="admin-card-list"></div>
+              <button id="addScheduleDayBtn" type="button" class="secondary-btn full-width">+ Add Day to Schedule</button>
+            </div>
+            <div class="admin-section">
+              <h4>Announcements &amp; Missions</h4>
+              <div id="adminAnnList" class="admin-card-list"></div>
+              <button id="addAnnouncementBtn" type="button" class="secondary-btn full-width">+ Add Announcement</button>
+            </div>
+            <div class="admin-section">
+              <h4>Thank You Notes</h4>
+              <p class="field-hint">One thank-you note per line.</p>
+              <textarea id="editThankYous" rows="6"></textarea>
+            </div>
+          </div>
+
+          <!-- TAB 5: FAMILY -->
+          <div id="admin-pane-family" class="admin-pane">
+            <div class="admin-section">
+              <h4>Privacy Controls</h4>
+              <label class="toggle-row">
+                <input id="toggleShowPrayers" type="checkbox" />
+                <span>Show Prayer List publicly on web</span>
+              </label>
+              <label class="toggle-row">
+                <input id="toggleShowGiving" type="checkbox" />
+                <span>Show Giving &amp; Attendance publicly</span>
+              </label>
+            </div>
+
+            <div class="admin-section">
+              <h4>In Our Thoughts &amp; Prayers</h4>
+              <p class="field-hint">One name or note per line.</p>
+              <label>Health &amp; Continued Healing <textarea id="editPrayersHealing" rows="5"></textarea></label>
+              <label>Sympathy, Strength &amp; Comfort <textarea id="editPrayersSympathy" rows="3"></textarea></label>
+              <label>Assisted Living, Continuing Care &amp; Shut-ins <textarea id="editPrayersAssisted" rows="4"></textarea></label>
+            </div>
+
+            <div class="admin-section">
+              <h4>Worship Team — This Week</h4>
+              <label>Label <input id="editThisWeekLabel" type="text" /></label>
+              <label>Worship Leader <input id="editTeamLeader" type="text" /></label>
+              <label>Liturgist <input id="editTeamLiturgist" type="text" /></label>
+              <label>Greeter <input id="editTeamGreeter" type="text" /></label>
+              <label>Ushers <input id="editTeamUshers" type="text" /></label>
+            </div>
+
+            <div class="admin-section">
+              <h4>Worship Team — Next Week</h4>
+              <label>Label <input id="editNextWeekLabel" type="text" /></label>
+              <label>Worship Leader <input id="editNextLeader" type="text" /></label>
+              <label>Liturgist <input id="editNextLiturgist" type="text" /></label>
+              <label>Greeter <input id="editNextGreeter" type="text" /></label>
+              <label>Ushers <input id="editNextUshers" type="text" /></label>
+            </div>
+
+            <div class="admin-section">
+              <h4>Birthdays &amp; Anniversaries</h4>
+              <p class="field-hint">Birthdays: one per line as <code>Name | Date</code></p>
+              <label>Birthdays <textarea id="editBirthdays" rows="4"></textarea></label>
+              <label>Anniversaries <input id="editAnniversaries" type="text" /></label>
+            </div>
+
+            <div class="admin-section">
+              <h4>Attendance &amp; Giving</h4>
+              <label>Report Date <input id="editStatsDate" type="text" /></label>
+              <div class="three-col">
+                <label>Worship <input id="editAttendanceWorship" type="number" /></label>
+                <label>SS Teachers <input id="editAttendanceTeachers" type="number" /></label>
+                <label>SS Students <input id="editAttendanceStudents" type="number" /></label>
+              </div>
+              <p class="field-hint" style="margin-top:8px;">Giving breakdown: one per line as <code>Fund Name | $Amount</code></p>
+              <label>Giving Items <textarea id="editGivingItems" rows="4"></textarea></label>
+              <label>Giving Total <input id="editGivingTotal" type="text" /></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Admin Footer -->
+        <div class="admin-footer-sticky">
+          <button id="saveAdminBtn" class="primary-btn full-width">
+            <i class="fa-solid fa-check"></i> Save &amp; Publish All Changes
+          </button>
+          <div class="admin-secondary-row">
+            <button id="exportJsonBtn" type="button" class="ghost-btn">Export JSON</button>
+            <button id="resetDemoBtn" type="button" class="ghost-btn danger-text">Reset to Original</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">Bulletin updated!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1279 @@
+:root {
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --surface-soft: #f5efe4;
+  --primary: #284734;
+  --primary-dark: #1d3526;
+  --accent: #b3322a;
+  --accent-soft: #fdf0ef;
+  --navy: #1d2d44;
+  --text: #22201d;
+  --text-muted: #665f56;
+  --border: #e7dfd1;
+  --radius: 16px;
+  --font-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #ede6da;
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  box-shadow: 0 0 36px rgba(34, 32, 29, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Top Header */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(251, 247, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.font-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.icon-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.icon-pill:active {
+  background: var(--surface-soft);
+}
+
+.header-brand {
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cross-flame {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.brand-name {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-date {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.admin-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-pill:hover {
+  background: var(--surface-soft);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 14px 14px 92px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.18s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Card */
+.hero-card {
+  background: linear-gradient(155deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(40, 71, 52, 0.22);
+}
+
+.season-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.16);
+  color: #f7eedc;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hero-occasion {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.48rem;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.hero-scripture {
+  font-size: 0.9rem;
+  color: #f3e5c7;
+  font-weight: 600;
+}
+
+.hero-preacher {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-btn {
+  flex: 1;
+  background: #fff;
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hero-btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* PWA Banner */
+.pwa-banner {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pwa-banner.hidden {
+  display: none;
+}
+
+.pwa-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+}
+
+.pwa-text strong {
+  font-size: 0.84rem;
+}
+
+.pwa-text span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pwa-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pwa-btn {
+  background: #fff;
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pwa-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+/* Welcome Strip */
+.welcome-strip {
+  background: var(--surface-soft);
+  border-left: 3px solid var(--primary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #3c362f;
+  margin-bottom: 14px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.card h2,
+.card h3 {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.08rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h2 i,
+.card h3 i {
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.muted-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--surface-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Order of Worship */
+.liturgy-legend {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.worship-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #f2ece1;
+}
+
+.worship-item:last-child {
+  border-bottom: none;
+}
+
+.worship-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.worship-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.worship-detail {
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.9rem;
+  color: #3f3932;
+  margin-top: 2px;
+}
+
+.worship-leader {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.jump-pill {
+  background: var(--surface-soft);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.unison-box {
+  margin-top: 8px;
+  background: #faf6ee;
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.responsive-box {
+  margin-top: 8px;
+  background: #faf6ee;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resp-line.cong {
+  font-weight: 700;
+  color: #161412;
+}
+
+.resp-role {
+  display: inline-block;
+  min-width: 24px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.visitor-box {
+  margin-top: 12px;
+  background: var(--accent-soft);
+  color: #7c221d;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+}
+
+/* Announcements & Previews */
+.preview-item {
+  padding: 9px 0;
+  border-bottom: 1px solid #f2ece1;
+}
+
+.preview-item:last-child {
+  border-bottom: none;
+}
+
+.preview-item strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.preview-item p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Church Info */
+.info-line {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.contact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.contact-chip {
+  text-decoration: none;
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mission-box {
+  background: #faf6ee;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.mission-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+
+/* Section Intro */
+.section-intro {
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.section-intro h2 {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.35rem;
+  margin-top: 2px;
+}
+
+.muted-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Scripture & Notes */
+.scripture-card h3 {
+  margin-bottom: 10px;
+}
+
+.verse-p {
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.verse-num {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  vertical-align: super;
+  margin-right: 3px;
+}
+
+.saved-badge {
+  font-size: 0.72rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.note-pad-card textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: var(--bg);
+  resize: vertical;
+}
+
+/* Hymns */
+.hymn-slot {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.hymn-title {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.12rem;
+  margin: 2px 0;
+}
+
+.hymn-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.hymn-lyrics {
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  background: #faf6ee;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* Schedule & News */
+.schedule-day {
+  padding: 10px 0;
+  border-bottom: 1px solid #f2ece1;
+}
+
+.schedule-day:last-child {
+  border-bottom: none;
+}
+
+.schedule-day-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--primary);
+}
+
+.schedule-day-sub {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.schedule-day ul {
+  list-style: none;
+  font-size: 0.86rem;
+}
+
+.schedule-day li {
+  margin-top: 3px;
+}
+
+.ann-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #f2ece1;
+}
+
+.ann-item:last-child {
+  border-bottom: none;
+}
+
+.ann-item h4 {
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.ann-item p {
+  font-size: 0.86rem;
+  color: #3f3932;
+}
+
+.thankyou-card {
+  background: #f6faf6;
+  border-color: #d6e6d9;
+}
+
+.thankyou-list {
+  margin-top: 10px;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Family / Prayers / Teams / Stats */
+.prayer-group {
+  margin-top: 12px;
+}
+
+.prayer-group h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.prayer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.prayer-tag {
+  background: var(--surface-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.prayer-note-list {
+  padding-left: 16px;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.team-box {
+  background: #faf6ee;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.team-box h4 {
+  font-size: 0.84rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  padding: 3px 0;
+  gap: 10px;
+}
+
+.kv-row span:first-child {
+  color: var(--text-muted);
+}
+
+.kv-row span:last-child {
+  font-weight: 600;
+  text-align: right;
+}
+
+.stats-total-row {
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 6px;
+  font-weight: 700;
+}
+
+.staff-grid {
+  margin-top: 8px;
+}
+
+/* Powered By Footer */
+.powered-footer {
+  text-align: center;
+  padding: 12px 8px 6px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.powered-sub {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+/* Sticky Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px 10px;
+  z-index: 40;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.nav-item i {
+  font-size: 1.05rem;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.55);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-sheet-tall {
+  max-height: 92vh;
+}
+
+.modal-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.12rem;
+}
+
+.modal-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.modal-close {
+  background: var(--surface-soft);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px 18px 24px;
+  overflow-y: auto;
+}
+
+.modal-body.hidden {
+  display: none;
+}
+
+.pwa-step-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.pwa-step-box h4 {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.pwa-step-box ol {
+  padding-left: 18px;
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Admin Form */
+.pin-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.admin-section {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-section h4 {
+  font-size: 0.86rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.admin-section label,
+.pin-box label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.admin-section input[type="text"],
+.admin-section input[type="number"],
+.admin-section textarea,
+.pin-box input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  background: var(--bg);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.toggle-row {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem !important;
+  color: var(--text) !important;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.mini-manage-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-ann-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.mini-del-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.upsell-box {
+  background: #f3f6fb;
+  border: 1px solid #d5e0f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.upsell-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--navy);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.upsell-lead {
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+
+.upsell-list {
+  list-style: none;
+  font-size: 0.78rem;
+  color: #36455a;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.upsell-list i {
+  color: var(--navy);
+  margin-right: 4px;
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.ghost-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex: 1;
+}
+
+.danger-text {
+  color: var(--accent);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.admin-secondary-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.error-text {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.demo-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Admin Full Tabbed Editor */
+.admin-body-wrap {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+  flex: 1;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.admin-tab-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.admin-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 20px;
+}
+
+.admin-pane {
+  display: none;
+}
+
+.admin-pane.active {
+  display: block;
+}
+
+.admin-tip {
+  background: #f5efe4;
+  border-left: 3px solid var(--primary);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: #3f3932;
+  margin-bottom: 12px;
+}
+
+.admin-tip code,
+.field-hint code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.admin-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.admin-item-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.admin-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.admin-item-head-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-item-controls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tiny-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.tiny-btn.danger {
+  color: var(--accent);
+}
+
+.admin-item-fields {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.admin-item-fields.collapsed {
+  display: none;
+}
+
+.admin-item-fields label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.admin-item-fields input,
+.admin-item-fields textarea {
+  width: 100%;
+  margin-top: 3px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  background: var(--surface);
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.admin-footer-sticky {
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  z-index: 200;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}

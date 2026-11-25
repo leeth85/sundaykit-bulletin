@@ -1,0 +1,941 @@
+(function () {
+  const FONT_KEY = "bulletin_hub_font_scale_v1";
+
+  let churchSlug = "beth-eden";
+  let originalData = null;
+  let data = null;
+  let draft = null;
+  let fontScale = parseFloat(localStorage.getItem(FONT_KEY) || "1");
+  let adminUnlocked = false;
+
+  function storageKey() {
+    return `bulletin_data_${churchSlug}_v1`;
+  }
+
+  function notesKey() {
+    return `bulletin_notes_${churchSlug}_v1`;
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function saveData() {
+    localStorage.setItem(storageKey(), JSON.stringify(data));
+  }
+
+  function applyFontScale() {
+    fontScale = Math.min(1.35, Math.max(0.85, Math.round(fontScale * 100) / 100));
+    document.documentElement.style.setProperty("--font-scale", String(fontScale));
+    localStorage.setItem(FONT_KEY, String(fontScale));
+  }
+
+  function applyChurchTheme() {
+    if (data.church.themeColor) {
+      document.documentElement.style.setProperty("--primary", data.church.themeColor);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", data.church.themeColor);
+    }
+    if (data.church.themeColorDark) {
+      document.documentElement.style.setProperty("--primary-dark", data.church.themeColorDark);
+    }
+    document.title = `${data.church.shortName || data.church.name} · Digital Bulletin`;
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    setTimeout(() => toast.classList.add("hidden"), 2400);
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+
+    const panel = document.getElementById(`tab-${tabName}`);
+    const navBtn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+    if (panel) panel.classList.add("active");
+    if (navBtn) navBtn.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchAdminTab(tabName) {
+    document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".admin-pane").forEach((p) => p.classList.remove("active"));
+    const btn = document.querySelector(`.admin-tab-btn[data-admin-tab="${tabName}"]`);
+    const pane = document.getElementById(`admin-pane-${tabName}`);
+    if (btn) btn.classList.add("active");
+    if (pane) pane.classList.add("active");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function responsiveToText(arr) {
+    if (!arr || !arr.length) return "";
+    return arr.map((r) => `${r.role}: ${r.text}`).join("\n");
+  }
+
+  function textToResponsive(text) {
+    const lines = String(text || "")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (!lines.length) return undefined;
+    return lines.map((line) => {
+      const m = line.match(/^(L|C|All|Leader|Congregation)\s*:\s*(.*)$/i);
+      if (m) {
+        let role = m[1];
+        if (/^leader$/i.test(role)) role = "L";
+        if (/^congregation$/i.test(role)) role = "C";
+        if (/^all$/i.test(role)) role = "All";
+        return { role: role.toUpperCase() === "ALL" ? "All" : role.toUpperCase(), text: m[2] };
+      }
+      return { role: "L", text: line };
+    });
+  }
+
+  function versesToText(verses) {
+    return (verses || []).map((v) => `${v.num} ${v.text}`).join("\n");
+  }
+
+  function textToVerses(text) {
+    return String(text || "")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const m = line.match(/^(\d+)\s+(.*)$/);
+        return m ? { num: m[1], text: m[2] } : { num: "", text: line };
+      });
+  }
+
+  function renderAll() {
+    applyChurchTheme();
+
+    // Header
+    document.getElementById("headerChurchName").textContent = data.church.shortName;
+    document.getElementById("headerDate").textContent = data.service.date;
+
+    // Hero
+    document.getElementById("heroSeason").textContent = data.service.season;
+    document.getElementById("heroOccasion").textContent = data.service.occasion;
+    document.getElementById("heroTitle").textContent = data.service.sermonTitle;
+    document.getElementById("heroScripture").textContent = data.service.scriptureRef;
+    document.getElementById("heroPreacher").textContent = data.service.preacher;
+    document.getElementById("worshipTimeBadge").textContent = data.service.worshipTimeBadge || "Worship";
+
+    // Welcome & Visitor
+    document.getElementById("welcomeStrip").textContent = data.church.welcomeNote;
+    document.getElementById("visitorWelcomeBox").textContent = data.church.visitorNote;
+
+    // Order of Worship
+    const orderEl = document.getElementById("worshipOrderList");
+    orderEl.innerHTML = (data.worshipOrder || [])
+      .map((item) => {
+        const jumpBtn = item.jumpTab
+          ? `<button class="jump-pill" data-jump="${item.jumpTab}">${escapeHtml(item.jumpLabel || "View ›")}</button>`
+          : "";
+        const detail = item.detail ? `<div class="worship-detail">${escapeHtml(item.detail)}</div>` : "";
+        const leader = item.leader ? `<div class="worship-leader">${escapeHtml(item.leader)}</div>` : "";
+        const unison = item.unison ? `<div class="unison-box">${escapeHtml(item.unison)}</div>` : "";
+        const responsive =
+          item.responsive && item.responsive.length
+            ? `<div class="responsive-box">${item.responsive
+                .map(
+                  (r) =>
+                    `<div class="resp-line ${r.role === "C" || r.role === "All" ? "cong" : ""}">
+                      <span class="resp-role">${escapeHtml(r.role)}:</span> ${escapeHtml(r.text)}
+                    </div>`
+                )
+                .join("")}</div>`
+            : "";
+        return `
+          <div class="worship-item">
+            <div class="worship-top">
+              <div>
+                <div class="worship-title">${escapeHtml(item.title)}</div>
+                ${detail}
+                ${leader}
+              </div>
+              ${jumpBtn}
+            </div>
+            ${unison}
+            ${responsive}
+          </div>
+        `;
+      })
+      .join("");
+
+    // Home Announcements Preview (top 3)
+    const previewEl = document.getElementById("homeAnnouncementsPreview");
+    previewEl.innerHTML = (data.announcements || [])
+      .slice(0, 3)
+      .map(
+        (a) => `
+          <div class="preview-item">
+            <strong>${escapeHtml(a.title)}</strong>
+            <p>${escapeHtml(a.body.length > 125 ? a.body.slice(0, 125) + "…" : a.body)}</p>
+          </div>
+        `
+      )
+      .join("");
+
+    // Church Info
+    document.getElementById("infoChurchName").textContent = data.church.name;
+    document.getElementById("infoAddress").textContent = data.church.address;
+    document.getElementById("infoSchedule").textContent = data.service.timeSummary;
+    document.getElementById("infoPhoneLink").href = data.church.phoneHref || `tel:${data.church.phone}`;
+    document.getElementById("infoPhoneText").textContent = data.church.phone;
+    document.getElementById("infoEmailLink").href = `mailto:${data.church.email}`;
+    document.getElementById("infoWebLink").href = data.church.websiteHref || "#";
+    document.getElementById("infoMission").textContent = data.church.mission;
+
+    // Powered By Footer
+    document.getElementById("poweredByFooter").classList.toggle("hidden", !data.settings.showPoweredBy);
+
+    // Sermon Tab
+    document.getElementById("sermonTabTitle").textContent = data.service.sermonTitle;
+    document.getElementById("sermonTabMeta").textContent = `${data.service.preacher} · ${data.service.date}`;
+    document.getElementById("scriptureCardsContainer").innerHTML = (data.scriptures || [])
+      .map(
+        (sc) => `
+          <div class="card scripture-card">
+            <h3><i class="fa-solid fa-book-open"></i> ${escapeHtml(sc.reference)}</h3>
+            ${(sc.verses || [])
+              .map(
+                (v) =>
+                  `<p class="verse-p">${v.num ? `<span class="verse-num">${escapeHtml(v.num)}</span>` : ""}${escapeHtml(
+                    v.text
+                  )}</p>`
+              )
+              .join("")}
+          </div>
+        `
+      )
+      .join("");
+
+    // Hymns Tab
+    document.getElementById("hymnsContainer").innerHTML = (data.hymns || [])
+      .map(
+        (h) => `
+          <div class="card">
+            <div class="hymn-slot">${escapeHtml(h.slot)}</div>
+            <h3 class="hymn-title">${escapeHtml(h.title)}</h3>
+            <div class="hymn-meta">${escapeHtml(h.hymnal)}${h.leaders ? " · " + escapeHtml(h.leaders) : ""}</div>
+            <div class="hymn-lyrics">${escapeHtml(h.lyrics)}</div>
+          </div>
+        `
+      )
+      .join("");
+
+    // News Tab
+    document.getElementById("weeklyScheduleHeading").textContent = `This Week at ${data.church.shortName}`;
+    document.getElementById("weeklyScheduleContainer").innerHTML = (data.weeklySchedule || [])
+      .map(
+        (d) => `
+          <div class="schedule-day">
+            <div class="schedule-day-title">${escapeHtml(d.day)}</div>
+            ${d.subtitle ? `<div class="schedule-day-sub">${escapeHtml(d.subtitle)}</div>` : ""}
+            <ul>${(d.items || []).map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+          </div>
+        `
+      )
+      .join("");
+
+    document.getElementById("fullAnnouncementsContainer").innerHTML = (data.announcements || [])
+      .map(
+        (a) => `
+          <div class="ann-item">
+            <h4>${escapeHtml(a.title)}</h4>
+            <p>${escapeHtml(a.body)}</p>
+          </div>
+        `
+      )
+      .join("");
+
+    document.getElementById("thankYouList").innerHTML = (data.thankYous || [])
+      .map((t) => `<li>${escapeHtml(t)}</li>`)
+      .join("");
+
+    // Family Tab — Prayers
+    const prayersCard = document.getElementById("prayersSectionCard");
+    prayersCard.classList.toggle("hidden", !data.settings.showPrayers);
+    document.getElementById("prayersContainer").innerHTML = `
+      <div class="prayer-group">
+        <h4>Health &amp; Continued Healing</h4>
+        <div class="prayer-tags">
+          ${(data.prayers.healing || []).map((n) => `<span class="prayer-tag">${escapeHtml(n)}</span>`).join("")}
+        </div>
+      </div>
+      <div class="prayer-group">
+        <h4>Sympathy, Strength &amp; Comfort</h4>
+        <ul class="prayer-note-list">
+          ${(data.prayers.sympathy || []).map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="prayer-group">
+        <h4>Assisted Living, Continuing Care &amp; Shut-ins</h4>
+        <div class="prayer-tags">
+          ${(data.prayers.assistedLiving || []).map((n) => `<span class="prayer-tag">${escapeHtml(n)}</span>`).join("")}
+        </div>
+      </div>
+    `;
+
+    // Family Tab — Worship Teams
+    document.getElementById("worshipTeamsContainer").innerHTML = `
+      <div class="team-box">
+        <h4>${escapeHtml(data.worshipTeams.thisWeekLabel)}</h4>
+        ${(data.worshipTeams.thisWeek || [])
+          .map((m) => `<div class="kv-row"><span>${escapeHtml(m.role)}</span><span>${escapeHtml(m.name)}</span></div>`)
+          .join("")}
+      </div>
+      <div class="team-box">
+        <h4>${escapeHtml(data.worshipTeams.nextWeekLabel)}</h4>
+        ${(data.worshipTeams.nextWeek || [])
+          .map((m) => `<div class="kv-row"><span>${escapeHtml(m.role)}</span><span>${escapeHtml(m.name)}</span></div>`)
+          .join("")}
+      </div>
+    `;
+
+    // Family Tab — Birthdays & Anniversaries
+    document.getElementById("celebrationsContainer").innerHTML = `
+      <div class="team-box" style="margin-top: 8px;">
+        <h4>Birthdays</h4>
+        ${(data.celebrations.birthdays || [])
+          .map((b) => `<div class="kv-row"><span>${escapeHtml(b.name)}</span><span>${escapeHtml(b.date)}</span></div>`)
+          .join("")}
+        <h4 style="margin-top: 10px;">Anniversaries</h4>
+        <div class="kv-row"><span>This Week</span><span>${escapeHtml(data.celebrations.anniversaries)}</span></div>
+      </div>
+    `;
+
+    // Family Tab — Attendance & Giving
+    const statsCard = document.getElementById("statsSectionCard");
+    statsCard.classList.toggle("hidden", !data.settings.showGiving);
+    document.getElementById("statsContainer").innerHTML = `
+      <div class="team-box" style="margin-top: 8px;">
+        <h4>Attendance (${escapeHtml(data.attendance.date)})</h4>
+        <div class="kv-row"><span>Worship</span><span>${escapeHtml(data.attendance.worship)}</span></div>
+        <div class="kv-row"><span>Sunday School Teachers</span><span>${escapeHtml(data.attendance.sundaySchoolTeachers)}</span></div>
+        <div class="kv-row"><span>Sunday School Students</span><span>${escapeHtml(data.attendance.sundaySchoolStudents)}</span></div>
+      </div>
+      <div class="team-box" style="margin-top: 10px;">
+        <h4>Giving Back to the Lord (${escapeHtml(data.giving.date)})</h4>
+        ${(data.giving.items || [])
+          .map((g) => `<div class="kv-row"><span>${escapeHtml(g.label)}</span><span>${escapeHtml(g.amount)}</span></div>`)
+          .join("")}
+        <div class="kv-row stats-total-row"><span>TOTAL</span><span>${escapeHtml(data.giving.total)}</span></div>
+      </div>
+    `;
+
+    // Family Tab — Staff
+    document.getElementById("staffContainer").innerHTML = (data.staff || [])
+      .map((s) => `<div class="kv-row"><span>${escapeHtml(s.role)}</span><span>${escapeHtml(s.name)}</span></div>`)
+      .join("");
+  }
+
+  // ==================== ADMIN EDITOR RENDERING ====================
+
+  function populateAdminForm() {
+    draft = clone(data);
+
+    document.getElementById("editDate").value = draft.service.date || "";
+    document.getElementById("editSeason").value = draft.service.season || "";
+    document.getElementById("editOccasion").value = draft.service.occasion || "";
+    document.getElementById("editSermonTitle").value = draft.service.sermonTitle || "";
+    document.getElementById("editPreacher").value = draft.service.preacher || "";
+    document.getElementById("editScriptureRef").value = draft.service.scriptureRef || "";
+    document.getElementById("editTimeSummary").value = draft.service.timeSummary || "";
+    document.getElementById("editWelcomeNote").value = draft.church.welcomeNote || "";
+    document.getElementById("editVisitorNote").value = draft.church.visitorNote || "";
+
+    renderAdminWorshipList();
+    renderAdminScriptureList();
+    renderAdminHymnList();
+    renderAdminScheduleList();
+    renderAdminAnnouncementsList();
+    document.getElementById("editThankYous").value = (draft.thankYous || []).join("\n");
+
+    document.getElementById("toggleShowPrayers").checked = !!draft.settings.showPrayers;
+    document.getElementById("toggleShowGiving").checked = !!draft.settings.showGiving;
+
+    document.getElementById("editPrayersHealing").value = (draft.prayers.healing || []).join("\n");
+    document.getElementById("editPrayersSympathy").value = (draft.prayers.sympathy || []).join("\n");
+    document.getElementById("editPrayersAssisted").value = (draft.prayers.assistedLiving || []).join("\n");
+
+    document.getElementById("editThisWeekLabel").value = draft.worshipTeams.thisWeekLabel || "";
+    document.getElementById("editTeamLeader").value = (draft.worshipTeams.thisWeek[0] && draft.worshipTeams.thisWeek[0].name) || "";
+    document.getElementById("editTeamLiturgist").value = (draft.worshipTeams.thisWeek[1] && draft.worshipTeams.thisWeek[1].name) || "";
+    document.getElementById("editTeamGreeter").value = (draft.worshipTeams.thisWeek[2] && draft.worshipTeams.thisWeek[2].name) || "";
+    document.getElementById("editTeamUshers").value = (draft.worshipTeams.thisWeek[3] && draft.worshipTeams.thisWeek[3].name) || "";
+
+    document.getElementById("editNextWeekLabel").value = draft.worshipTeams.nextWeekLabel || "";
+    document.getElementById("editNextLeader").value = (draft.worshipTeams.nextWeek[0] && draft.worshipTeams.nextWeek[0].name) || "";
+    document.getElementById("editNextLiturgist").value = (draft.worshipTeams.nextWeek[1] && draft.worshipTeams.nextWeek[1].name) || "";
+    document.getElementById("editNextGreeter").value = (draft.worshipTeams.nextWeek[2] && draft.worshipTeams.nextWeek[2].name) || "";
+    document.getElementById("editNextUshers").value = (draft.worshipTeams.nextWeek[3] && draft.worshipTeams.nextWeek[3].name) || "";
+
+    document.getElementById("editBirthdays").value = (draft.celebrations.birthdays || [])
+      .map((b) => `${b.name} | ${b.date}`)
+      .join("\n");
+    document.getElementById("editAnniversaries").value = draft.celebrations.anniversaries || "";
+
+    document.getElementById("editStatsDate").value = draft.attendance.date || "";
+    document.getElementById("editAttendanceWorship").value = draft.attendance.worship || 0;
+    document.getElementById("editAttendanceTeachers").value = draft.attendance.sundaySchoolTeachers || 0;
+    document.getElementById("editAttendanceStudents").value = draft.attendance.sundaySchoolStudents || 0;
+    document.getElementById("editGivingItems").value = (draft.giving.items || [])
+      .map((g) => `${g.label} | ${g.amount}`)
+      .join("\n");
+    document.getElementById("editGivingTotal").value = draft.giving.total || "";
+  }
+
+  function renderAdminWorshipList(openIdx = -1) {
+    const el = document.getElementById("adminWorshipList");
+    el.innerHTML = draft.worshipOrder
+      .map((item, idx) => {
+        const isOpen = idx === openIdx;
+        return `
+          <div class="admin-item-card" data-worship-idx="${idx}">
+            <div class="admin-item-head" data-toggle-card>
+              <span class="admin-item-head-title">${idx + 1}. ${escapeHtml(item.title || "(Untitled)")}</span>
+              <div class="admin-item-controls">
+                <button type="button" class="tiny-btn" data-move-worship="${idx}:-1" title="Move up">↑</button>
+                <button type="button" class="tiny-btn" data-move-worship="${idx}:1" title="Move down">↓</button>
+                <button type="button" class="tiny-btn" data-toggle-card>Edit</button>
+                <button type="button" class="tiny-btn danger" data-del-worship="${idx}">×</button>
+              </div>
+            </div>
+            <div class="admin-item-fields ${isOpen ? "" : "collapsed"}">
+              <label>Order Title <input type="text" data-w-field="title" value="${escapeHtml(item.title || "")}" /></label>
+              <label>Subtitle / Hymn / Song Detail <input type="text" data-w-field="detail" value="${escapeHtml(item.detail || "")}" /></label>
+              <label>Leader / Choir <input type="text" data-w-field="leader" value="${escapeHtml(item.leader || "")}" /></label>
+              <label>Unison Prayer / Spoken Text (optional)
+                <textarea rows="3" data-w-field="unison">${escapeHtml(item.unison || "")}</textarea>
+              </label>
+              <label>Responsive Reading (optional — start lines with L:, C:, or All:)
+                <textarea rows="5" data-w-field="responsive">${escapeHtml(responsiveToText(item.responsive))}</textarea>
+              </label>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function syncWorshipCardsToDraft() {
+    const cards = document.querySelectorAll("#adminWorshipList .admin-item-card");
+    cards.forEach((card, idx) => {
+      if (!draft.worshipOrder[idx]) return;
+      const item = draft.worshipOrder[idx];
+      item.title = card.querySelector('[data-w-field="title"]').value.trim();
+      const detail = card.querySelector('[data-w-field="detail"]').value.trim();
+      const leader = card.querySelector('[data-w-field="leader"]').value.trim();
+      const unison = card.querySelector('[data-w-field="unison"]').value.trim();
+      const respText = card.querySelector('[data-w-field="responsive"]').value.trim();
+
+      if (detail) item.detail = detail;
+      else delete item.detail;
+      if (leader) item.leader = leader;
+      else delete item.leader;
+      if (unison) item.unison = unison;
+      else delete item.unison;
+
+      const parsedResp = textToResponsive(respText);
+      if (parsedResp) item.responsive = parsedResp;
+      else delete item.responsive;
+    });
+  }
+
+  function renderAdminScriptureList(openIdx = -1) {
+    const el = document.getElementById("adminScriptureList");
+    el.innerHTML = draft.scriptures
+      .map((sc, idx) => {
+        const isOpen = idx === openIdx;
+        return `
+          <div class="admin-item-card" data-sc-idx="${idx}">
+            <div class="admin-item-head" data-toggle-card>
+              <span class="admin-item-head-title">${escapeHtml(sc.reference || "(New Passage)")}</span>
+              <div class="admin-item-controls">
+                <button type="button" class="tiny-btn" data-toggle-card>Edit</button>
+                <button type="button" class="tiny-btn danger" data-del-scripture="${idx}">×</button>
+              </div>
+            </div>
+            <div class="admin-item-fields ${isOpen ? "" : "collapsed"}">
+              <label>Reference <input type="text" data-sc-field="reference" value="${escapeHtml(sc.reference || "")}" /></label>
+              <label>Verses (one per line, e.g. "12 The righteous...")
+                <textarea rows="5" data-sc-field="verses">${escapeHtml(versesToText(sc.verses))}</textarea>
+              </label>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function syncScripturesToDraft() {
+    const cards = document.querySelectorAll("#adminScriptureList .admin-item-card");
+    cards.forEach((card, idx) => {
+      if (!draft.scriptures[idx]) return;
+      draft.scriptures[idx].reference = card.querySelector('[data-sc-field="reference"]').value.trim();
+      draft.scriptures[idx].verses = textToVerses(card.querySelector('[data-sc-field="verses"]').value);
+    });
+  }
+
+  function renderAdminHymnList(openIdx = -1) {
+    const el = document.getElementById("adminHymnList");
+    el.innerHTML = draft.hymns
+      .map((h, idx) => {
+        const isOpen = idx === openIdx;
+        return `
+          <div class="admin-item-card" data-hymn-idx="${idx}">
+            <div class="admin-item-head" data-toggle-card>
+              <span class="admin-item-head-title">${escapeHtml(h.slot || "Hymn")}: ${escapeHtml(h.title || "(Untitled)")}</span>
+              <div class="admin-item-controls">
+                <button type="button" class="tiny-btn" data-toggle-card>Edit</button>
+                <button type="button" class="tiny-btn danger" data-del-hymn="${idx}">×</button>
+              </div>
+            </div>
+            <div class="admin-item-fields ${isOpen ? "" : "collapsed"}">
+              <label>Slot (e.g. Opening Praise) <input type="text" data-h-field="slot" value="${escapeHtml(h.slot || "")}" /></label>
+              <label>Title <input type="text" data-h-field="title" value="${escapeHtml(h.title || "")}" /></label>
+              <label>Hymnal # &amp; Verses <input type="text" data-h-field="hymnal" value="${escapeHtml(h.hymnal || "")}" /></label>
+              <label>Leaders / Choir <input type="text" data-h-field="leaders" value="${escapeHtml(h.leaders || "")}" /></label>
+              <label>Lyrics <textarea rows="5" data-h-field="lyrics">${escapeHtml(h.lyrics || "")}</textarea></label>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function syncHymnsToDraft() {
+    const cards = document.querySelectorAll("#adminHymnList .admin-item-card");
+    cards.forEach((card, idx) => {
+      if (!draft.hymns[idx]) return;
+      draft.hymns[idx].slot = card.querySelector('[data-h-field="slot"]').value.trim();
+      draft.hymns[idx].title = card.querySelector('[data-h-field="title"]').value.trim();
+      draft.hymns[idx].hymnal = card.querySelector('[data-h-field="hymnal"]').value.trim();
+      draft.hymns[idx].leaders = card.querySelector('[data-h-field="leaders"]').value.trim();
+      draft.hymns[idx].lyrics = card.querySelector('[data-h-field="lyrics"]').value.trim();
+    });
+  }
+
+  function renderAdminScheduleList(openIdx = -1) {
+    const el = document.getElementById("adminScheduleList");
+    el.innerHTML = draft.weeklySchedule
+      .map((d, idx) => {
+        const isOpen = idx === openIdx;
+        return `
+          <div class="admin-item-card" data-sched-idx="${idx}">
+            <div class="admin-item-head" data-toggle-card>
+              <span class="admin-item-head-title">${escapeHtml(d.day || "(New Day)")}</span>
+              <div class="admin-item-controls">
+                <button type="button" class="tiny-btn" data-toggle-card>Edit</button>
+                <button type="button" class="tiny-btn danger" data-del-sched="${idx}">×</button>
+              </div>
+            </div>
+            <div class="admin-item-fields ${isOpen ? "" : "collapsed"}">
+              <label>Day / Date <input type="text" data-s-field="day" value="${escapeHtml(d.day || "")}" /></label>
+              <label>Subtitle (optional) <input type="text" data-s-field="subtitle" value="${escapeHtml(d.subtitle || "")}" /></label>
+              <label>Events (one per line) <textarea rows="3" data-s-field="items">${escapeHtml((d.items || []).join("\n"))}</textarea></label>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function syncScheduleToDraft() {
+    const cards = document.querySelectorAll("#adminScheduleList .admin-item-card");
+    cards.forEach((card, idx) => {
+      if (!draft.weeklySchedule[idx]) return;
+      draft.weeklySchedule[idx].day = card.querySelector('[data-s-field="day"]').value.trim();
+      const sub = card.querySelector('[data-s-field="subtitle"]').value.trim();
+      if (sub) draft.weeklySchedule[idx].subtitle = sub;
+      else delete draft.weeklySchedule[idx].subtitle;
+      draft.weeklySchedule[idx].items = card
+        .querySelector('[data-s-field="items"]')
+        .value.split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+    });
+  }
+
+  function renderAdminAnnouncementsList(openIdx = -1) {
+    const el = document.getElementById("adminAnnList");
+    el.innerHTML = draft.announcements
+      .map((a, idx) => {
+        const isOpen = idx === openIdx;
+        return `
+          <div class="admin-item-card" data-ann-idx="${idx}">
+            <div class="admin-item-head" data-toggle-card>
+              <span class="admin-item-head-title">${escapeHtml(a.title || "(New Announcement)")}</span>
+              <div class="admin-item-controls">
+                <button type="button" class="tiny-btn" data-toggle-card>Edit</button>
+                <button type="button" class="tiny-btn danger" data-del-ann="${idx}">×</button>
+              </div>
+            </div>
+            <div class="admin-item-fields ${isOpen ? "" : "collapsed"}">
+              <label>Title <input type="text" data-a-field="title" value="${escapeHtml(a.title || "")}" /></label>
+              <label>Details <textarea rows="4" data-a-field="body">${escapeHtml(a.body || "")}</textarea></label>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function syncAnnouncementsToDraft() {
+    const cards = document.querySelectorAll("#adminAnnList .admin-item-card");
+    cards.forEach((card, idx) => {
+      if (!draft.announcements[idx]) return;
+      draft.announcements[idx].title = card.querySelector('[data-a-field="title"]').value.trim();
+      draft.announcements[idx].body = card.querySelector('[data-a-field="body"]').value.trim();
+    });
+  }
+
+  function collectAllAdminEdits() {
+    syncWorshipCardsToDraft();
+    syncScripturesToDraft();
+    syncHymnsToDraft();
+    syncScheduleToDraft();
+    syncAnnouncementsToDraft();
+
+    draft.service.date = document.getElementById("editDate").value.trim() || draft.service.date;
+    draft.service.season = document.getElementById("editSeason").value.trim() || draft.service.season;
+    draft.service.occasion = document.getElementById("editOccasion").value.trim() || draft.service.occasion;
+    draft.service.sermonTitle = document.getElementById("editSermonTitle").value.trim() || draft.service.sermonTitle;
+    draft.service.preacher = document.getElementById("editPreacher").value.trim() || draft.service.preacher;
+    draft.service.scriptureRef = document.getElementById("editScriptureRef").value.trim() || draft.service.scriptureRef;
+    draft.service.timeSummary = document.getElementById("editTimeSummary").value.trim() || draft.service.timeSummary;
+    draft.church.welcomeNote = document.getElementById("editWelcomeNote").value.trim();
+    draft.church.visitorNote = document.getElementById("editVisitorNote").value.trim();
+
+    draft.thankYous = document
+      .getElementById("editThankYous")
+      .value.split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    draft.settings.showPrayers = document.getElementById("toggleShowPrayers").checked;
+    draft.settings.showGiving = document.getElementById("toggleShowGiving").checked;
+
+    draft.prayers.healing = document
+      .getElementById("editPrayersHealing")
+      .value.split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    draft.prayers.sympathy = document
+      .getElementById("editPrayersSympathy")
+      .value.split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    draft.prayers.assistedLiving = document
+      .getElementById("editPrayersAssisted")
+      .value.split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    draft.worshipTeams.thisWeekLabel = document.getElementById("editThisWeekLabel").value.trim();
+    draft.worshipTeams.thisWeek[0].name = document.getElementById("editTeamLeader").value.trim();
+    draft.worshipTeams.thisWeek[1].name = document.getElementById("editTeamLiturgist").value.trim();
+    draft.worshipTeams.thisWeek[2].name = document.getElementById("editTeamGreeter").value.trim();
+    draft.worshipTeams.thisWeek[3].name = document.getElementById("editTeamUshers").value.trim();
+
+    draft.worshipTeams.nextWeekLabel = document.getElementById("editNextWeekLabel").value.trim();
+    draft.worshipTeams.nextWeek[0].name = document.getElementById("editNextLeader").value.trim();
+    draft.worshipTeams.nextWeek[1].name = document.getElementById("editNextLiturgist").value.trim();
+    draft.worshipTeams.nextWeek[2].name = document.getElementById("editNextGreeter").value.trim();
+    draft.worshipTeams.nextWeek[3].name = document.getElementById("editNextUshers").value.trim();
+
+    draft.celebrations.birthdays = document
+      .getElementById("editBirthdays")
+      .value.split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split("|");
+        return { name: (parts[0] || "").trim(), date: (parts[1] || "").trim() };
+      });
+    draft.celebrations.anniversaries = document.getElementById("editAnniversaries").value.trim();
+
+    const statsDate = document.getElementById("editStatsDate").value.trim();
+    draft.attendance.date = statsDate;
+    draft.giving.date = statsDate;
+    draft.attendance.worship = parseInt(document.getElementById("editAttendanceWorship").value, 10) || 0;
+    draft.attendance.sundaySchoolTeachers = parseInt(document.getElementById("editAttendanceTeachers").value, 10) || 0;
+    draft.attendance.sundaySchoolStudents = parseInt(document.getElementById("editAttendanceStudents").value, 10) || 0;
+
+    draft.giving.items = document
+      .getElementById("editGivingItems")
+      .value.split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split("|");
+        return { label: (parts[0] || "").trim(), amount: (parts[1] || "").trim() };
+      });
+    draft.giving.total = document.getElementById("editGivingTotal").value.trim();
+
+    data = clone(draft);
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add("hidden");
+  }
+
+  // ==================== EVENT LISTENERS ====================
+
+  document.addEventListener("click", (e) => {
+    const navBtn = e.target.closest(".nav-item");
+    if (navBtn) {
+      switchTab(navBtn.dataset.tab);
+      return;
+    }
+
+    const jumpBtn = e.target.closest("[data-jump]");
+    if (jumpBtn) {
+      switchTab(jumpBtn.dataset.jump);
+      return;
+    }
+
+    const closeBtn = e.target.closest("[data-close-modal]");
+    if (closeBtn) {
+      closeModal(closeBtn.dataset.closeModal);
+      return;
+    }
+
+    const adminTabBtn = e.target.closest(".admin-tab-btn");
+    if (adminTabBtn) {
+      switchAdminTab(adminTabBtn.dataset.adminTab);
+      return;
+    }
+
+    const moveWorship = e.target.closest("[data-move-worship]");
+    if (moveWorship) {
+      e.stopPropagation();
+      syncWorshipCardsToDraft();
+      const [idxStr, dirStr] = moveWorship.dataset.moveWorship.split(":");
+      const idx = parseInt(idxStr, 10);
+      const target = idx + parseInt(dirStr, 10);
+      if (target >= 0 && target < draft.worshipOrder.length) {
+        const tmp = draft.worshipOrder[idx];
+        draft.worshipOrder[idx] = draft.worshipOrder[target];
+        draft.worshipOrder[target] = tmp;
+        renderAdminWorshipList(target);
+      }
+      return;
+    }
+
+    const delWorship = e.target.closest("[data-del-worship]");
+    if (delWorship) {
+      e.stopPropagation();
+      syncWorshipCardsToDraft();
+      draft.worshipOrder.splice(parseInt(delWorship.dataset.delWorship, 10), 1);
+      renderAdminWorshipList();
+      return;
+    }
+
+    const delSc = e.target.closest("[data-del-scripture]");
+    if (delSc) {
+      e.stopPropagation();
+      syncScripturesToDraft();
+      draft.scriptures.splice(parseInt(delSc.dataset.delScripture, 10), 1);
+      renderAdminScriptureList();
+      return;
+    }
+
+    const delHymn = e.target.closest("[data-del-hymn]");
+    if (delHymn) {
+      e.stopPropagation();
+      syncHymnsToDraft();
+      draft.hymns.splice(parseInt(delHymn.dataset.delHymn, 10), 1);
+      renderAdminHymnList();
+      return;
+    }
+
+    const delSched = e.target.closest("[data-del-sched]");
+    if (delSched) {
+      e.stopPropagation();
+      syncScheduleToDraft();
+      draft.weeklySchedule.splice(parseInt(delSched.dataset.delSched, 10), 1);
+      renderAdminScheduleList();
+      return;
+    }
+
+    const delAnn = e.target.closest("[data-del-ann]");
+    if (delAnn) {
+      e.stopPropagation();
+      syncAnnouncementsToDraft();
+      draft.announcements.splice(parseInt(delAnn.dataset.delAnn, 10), 1);
+      renderAdminAnnouncementsList();
+      return;
+    }
+
+    const toggleCard = e.target.closest("[data-toggle-card]");
+    if (toggleCard) {
+      const card = toggleCard.closest(".admin-item-card");
+      if (card) {
+        const fields = card.querySelector(".admin-item-fields");
+        if (fields) fields.classList.toggle("collapsed");
+      }
+      return;
+    }
+  });
+
+  document.getElementById("addWorshipItemBtn").addEventListener("click", () => {
+    syncWorshipCardsToDraft();
+    draft.worshipOrder.push({ title: "New Worship Element", detail: "", leader: "" });
+    renderAdminWorshipList(draft.worshipOrder.length - 1);
+  });
+
+  document.getElementById("addScriptureBtn").addEventListener("click", () => {
+    syncScripturesToDraft();
+    draft.scriptures.push({ reference: "New Passage", verses: [{ num: "1", text: "" }] });
+    renderAdminScriptureList(draft.scriptures.length - 1);
+  });
+
+  document.getElementById("addHymnBtn").addEventListener("click", () => {
+    syncHymnsToDraft();
+    draft.hymns.push({ slot: "Hymn", title: "New Hymn", hymnal: "", leaders: "", lyrics: "" });
+    renderAdminHymnList(draft.hymns.length - 1);
+  });
+
+  document.getElementById("addScheduleDayBtn").addEventListener("click", () => {
+    syncScheduleToDraft();
+    draft.weeklySchedule.push({ day: "NEW DAY", items: ["10:00 AM — Event"] });
+    renderAdminScheduleList(draft.weeklySchedule.length - 1);
+  });
+
+  document.getElementById("addAnnouncementBtn").addEventListener("click", () => {
+    syncAnnouncementsToDraft();
+    draft.announcements.unshift({ title: "New Announcement", body: "" });
+    renderAdminAnnouncementsList(0);
+  });
+
+  document.getElementById("fontUpBtn").addEventListener("click", () => {
+    fontScale += 0.1;
+    applyFontScale();
+  });
+
+  document.getElementById("fontDownBtn").addEventListener("click", () => {
+    fontScale -= 0.1;
+    applyFontScale();
+  });
+
+  document.getElementById("howToAddBtn").addEventListener("click", () => openModal("pwaModal"));
+  document.getElementById("dismissPwaBtn").addEventListener("click", () => {
+    document.getElementById("pwaBanner").classList.add("hidden");
+  });
+
+  const notesInput = document.getElementById("personalNotesInput");
+  notesInput.addEventListener("input", () => {
+    localStorage.setItem(notesKey(), notesInput.value);
+  });
+
+  document.getElementById("openAdminBtn").addEventListener("click", () => {
+    if (!data) return;
+    openModal("adminModal");
+    if (adminUnlocked) {
+      document.getElementById("adminPinGate").classList.add("hidden");
+      document.getElementById("adminEditorBody").classList.remove("hidden");
+      populateAdminForm();
+    } else {
+      document.getElementById("adminPinGate").classList.remove("hidden");
+      document.getElementById("adminEditorBody").classList.add("hidden");
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("pinErrorMsg").classList.add("hidden");
+    }
+  });
+
+  document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+    const val = document.getElementById("adminPinInput").value.trim();
+    if (val === data.settings.adminPin) {
+      adminUnlocked = true;
+      document.getElementById("adminPinGate").classList.add("hidden");
+      document.getElementById("adminEditorBody").classList.remove("hidden");
+      populateAdminForm();
+    } else {
+      document.getElementById("pinErrorMsg").classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("saveAdminBtn").addEventListener("click", () => {
+    collectAllAdminEdits();
+    saveData();
+    renderAll();
+    closeModal("adminModal");
+    showToast("All bulletin sections updated live!");
+  });
+
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    collectAllAdminEdits();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${churchSlug}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${churchSlug}.json!`);
+  });
+
+  document.getElementById("resetDemoBtn").addEventListener("click", () => {
+    localStorage.removeItem(storageKey());
+    data = clone(originalData);
+    renderAll();
+    populateAdminForm();
+    showToast("Reset to original JSON");
+  });
+
+  // ==================== MULTI-CHURCH LOADER ====================
+
+  async function init() {
+    applyFontScale();
+    const params = new URLSearchParams(window.location.search);
+    let requestedSlug = (params.get("church") || "").trim().toLowerCase();
+
+    try {
+      if (!requestedSlug) {
+        const idxRes = await fetch("churches/index.json");
+        if (idxRes.ok) {
+          const idxJson = await idxRes.json();
+          requestedSlug = idxJson.defaultChurch || "beth-eden";
+        } else {
+          requestedSlug = "beth-eden";
+        }
+      }
+
+      churchSlug = requestedSlug.replace(/[^a-z0-9-_]/g, "") || "beth-eden";
+      const res = await fetch(`churches/${churchSlug}.json`);
+      if (!res.ok) throw new Error(`Could not find churches/${churchSlug}.json`);
+
+      originalData = await res.json();
+      const saved = localStorage.getItem(storageKey());
+      data = saved ? JSON.parse(saved) : clone(originalData);
+
+      notesInput.value = localStorage.getItem(notesKey()) || "";
+      renderAll();
+    } catch (err) {
+      console.error(err);
+      document.getElementById("loadErrorBanner").classList.remove("hidden");
+      document.getElementById("loadErrorText").textContent =
+        `No bulletin file found for "${churchSlug}". Make sure churches/${churchSlug}.json exists.`;
+      document.getElementById("tab-home").classList.remove("active");
+    }
+  }
+
+  init();
+})();
