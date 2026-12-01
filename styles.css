@@ -223,6 +223,228 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
+/* NFC / 1-Tap Check-In Bar */
+.checkin-bar {
+  background: #edf5ef;
+  border: 1px solid #c3dcc9;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.checkin-bar.checked-in {
+  background: #e6f4ea;
+  border-color: #96cca4;
+}
+
+.checkin-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.checkin-status-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.checkin-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.checkin-status-text strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #163020;
+  line-height: 1.25;
+}
+
+.checkin-status-text span {
+  display: block;
+  font-size: 0.76rem;
+  color: #3b5c47;
+}
+
+.checkin-main-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.checkin-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #b7d6bf;
+}
+
+.party-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #21402c;
+}
+
+.step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #96cca4;
+  background: #fff;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.name-pill-btn {
+  background: #fff;
+  border: 1px solid #96cca4;
+  color: var(--primary-dark);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.name-drawer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #b7d6bf;
+}
+
+.name-drawer-hint {
+  font-size: 0.74rem;
+  color: #365642;
+  margin-bottom: 6px;
+}
+
+.name-drawer-row {
+  display: flex;
+  gap: 6px;
+}
+
+.name-drawer-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #96cca4;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  background: #fff;
+}
+
+.name-save-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Admin Attendance Dashboard */
+.att-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.att-stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.att-stat-total {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.att-stat-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.att-stat-box strong {
+  display: block;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.4rem;
+  margin-top: 2px;
+}
+
+.collected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.collected-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+.collected-row-main strong {
+  display: block;
+  color: var(--text);
+}
+
+.collected-row-main span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.collected-badge {
+  background: var(--surface-soft);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* PWA Banner */
 .pwa-banner {
   background: var(--navy);

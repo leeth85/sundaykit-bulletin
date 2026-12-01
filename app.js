@@ -16,6 +16,188 @@
     return `bulletin_notes_${churchSlug}_v1`;
   }
 
+  function memberProfileKey() {
+    return `bulletin_member_profile_${churchSlug}_v1`;
+  }
+
+  function attendanceLogKey() {
+    const d = (data && data.service && data.service.date) || "today";
+    return `bulletin_att_log_${churchSlug}_${d}_v1`;
+  }
+
+  function deviceCheckinKey() {
+    const d = (data && data.service && data.service.date) || "today";
+    return `bulletin_device_ci_${churchSlug}_${d}_v1`;
+  }
+
+  function getMemberProfile() {
+    try {
+      const raw = localStorage.getItem(memberProfileKey());
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { name: "", count: 1 };
+  }
+
+  function saveMemberProfile(profile) {
+    localStorage.setItem(memberProfileKey(), JSON.stringify(profile));
+  }
+
+  function getAttendanceLog() {
+    try {
+      const raw = localStorage.getItem(attendanceLogKey());
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { manualCount: 0, entries: [] };
+  }
+
+  function saveAttendanceLog(log) {
+    localStorage.setItem(attendanceLogKey(), JSON.stringify(log));
+  }
+
+  function getDeviceCheckinId() {
+    return localStorage.getItem(deviceCheckinKey());
+  }
+
+  function formatTimeNow() {
+    return new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+
+  function sendWebhookIfConfigured(entry) {
+    const url = data && data.settings && data.settings.attendanceWebhookUrl;
+    if (!url) return;
+    try {
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          church: churchSlug,
+          churchName: data.church.name,
+          serviceDate: data.service.date,
+          ...entry
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function performCheckIn(source = "1-Tap") {
+    const log = getAttendanceLog();
+    const profile = getMemberProfile();
+    const existingId = getDeviceCheckinId();
+
+    if (existingId) {
+      const found = log.entries.find((e) => e.id === existingId);
+      if (found) {
+        renderCheckinBar();
+        return false; // Already checked in today (deduplicated)
+      }
+    }
+
+    const newId = "ci_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+    const entry = {
+      id: newId,
+      name: profile.name || "Anonymous Tap",
+      isNamed: !!profile.name,
+      count: Math.max(1, parseInt(profile.count, 10) || 1),
+      time: formatTimeNow(),
+      source
+    };
+
+    log.entries.unshift(entry);
+    saveAttendanceLog(log);
+    localStorage.setItem(deviceCheckinKey(), newId);
+    sendWebhookIfConfigured(entry);
+    renderCheckinBar();
+    return true;
+  }
+
+  function updateCurrentCheckIn(updates) {
+    const id = getDeviceCheckinId();
+    if (!id) return;
+    const log = getAttendanceLog();
+    const entry = log.entries.find((e) => e.id === id);
+    if (!entry) return;
+    Object.assign(entry, updates);
+    saveAttendanceLog(log);
+    sendWebhookIfConfigured(entry);
+    renderCheckinBar();
+  }
+
+  function renderCheckinBar() {
+    const bar = document.getElementById("checkinBar");
+    if (!bar || !data) return;
+    const id = getDeviceCheckinId();
+    const log = getAttendanceLog();
+    const entry = id ? log.entries.find((e) => e.id === id) : null;
+
+    const icon = document.getElementById("checkinIcon");
+    const title = document.getElementById("checkinTitle");
+    const sub = document.getElementById("checkinSub");
+    const actionBtn = document.getElementById("checkinActionBtn");
+    const controls = document.getElementById("checkinControls");
+    const countVal = document.getElementById("partyCountVal");
+    const nameBtnLabel = document.getElementById("nameBtnLabel");
+
+    if (entry) {
+      bar.classList.add("checked-in");
+      icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      const who = entry.isNamed ? entry.name : "Anonymous";
+      title.textContent = `Checked in for ${data.service.date}!`;
+      sub.textContent = `${who} · ${entry.count} ${entry.count === 1 ? "person" : "people"} (${entry.source})`;
+      actionBtn.classList.add("hidden");
+      controls.classList.remove("hidden");
+      countVal.textContent = String(entry.count);
+      nameBtnLabel.textContent = entry.isNamed ? `Edit Name (${entry.name})` : "Save My Name (1-time)";
+    } else {
+      bar.classList.remove("checked-in");
+      icon.innerHTML = '<i class="fa-solid fa-wifi"></i>';
+      title.textContent = "Sunday Attendance Check-In";
+      sub.textContent = "Tap once — no form required";
+      actionBtn.classList.remove("hidden");
+      controls.classList.add("hidden");
+      document.getElementById("nameSaveDrawer").classList.add("hidden");
+    }
+  }
+
+  function renderAdminAttendance() {
+    const log = getAttendanceLog();
+    const digitalCount = log.entries.reduce((sum, e) => sum + (parseInt(e.count, 10) || 1), 0);
+    const manualCount = parseInt(log.manualCount, 10) || 0;
+    const total = digitalCount + manualCount;
+
+    document.getElementById("attTotalNum").textContent = String(total);
+    document.getElementById("attDigitalNum").textContent = String(digitalCount);
+    document.getElementById("attManualNum").textContent = String(manualCount);
+    document.getElementById("editManualHeadcount").value = manualCount;
+
+    const baseUrl = window.location.origin + window.location.pathname;
+    document.getElementById("nfcStickerUrlDisplay").value = `${baseUrl}?church=${churchSlug}&tap=1`;
+    document.getElementById("editWebhookUrl").value = (draft && draft.settings && draft.settings.attendanceWebhookUrl) || "";
+
+    const listEl = document.getElementById("collectedNamesList");
+    if (!log.entries.length) {
+      listEl.innerHTML = `<div class="field-hint" style="padding: 8px 0;">No check-ins recorded yet today. Tap "+ Demo Taps" above to preview how collected names look!</div>`;
+      return;
+    }
+
+    listEl.innerHTML = log.entries
+      .map(
+        (e, idx) => `
+          <div class="collected-row">
+            <div class="collected-row-main">
+              <strong>${escapeHtml(e.name)}</strong>
+              <span>${escapeHtml(e.time)} · ${escapeHtml(e.source)}${e.isNamed ? " · Saved Profile" : ""}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="collected-badge">${e.count} ${e.count === 1 ? "person" : "people"}</span>
+              <button type="button" class="tiny-btn danger" data-del-att="${idx}" title="Remove">×</button>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+  }
+
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -357,6 +539,7 @@
     document.getElementById("editVisitorNote").value = draft.church.visitorNote || "";
 
     renderAdminWorshipList();
+    renderAdminAttendance();
     renderAdminScriptureList();
     renderAdminHymnList();
     renderAdminScheduleList();
@@ -627,6 +810,7 @@
 
     draft.settings.showPrayers = document.getElementById("toggleShowPrayers").checked;
     draft.settings.showGiving = document.getElementById("toggleShowGiving").checked;
+    draft.settings.attendanceWebhookUrl = document.getElementById("editWebhookUrl").value.trim();
 
     draft.prayers.healing = document
       .getElementById("editPrayersHealing")
@@ -784,6 +968,21 @@
       return;
     }
 
+    const delAtt = e.target.closest("[data-del-att]");
+    if (delAtt) {
+      e.stopPropagation();
+      const log = getAttendanceLog();
+      const idx = parseInt(delAtt.dataset.delAtt, 10);
+      const removed = log.entries.splice(idx, 1)[0];
+      if (removed && removed.id === getDeviceCheckinId()) {
+        localStorage.removeItem(deviceCheckinKey());
+      }
+      saveAttendanceLog(log);
+      renderAdminAttendance();
+      renderCheckinBar();
+      return;
+    }
+
     const toggleCard = e.target.closest("[data-toggle-card]");
     if (toggleCard) {
       const card = toggleCard.closest(".admin-item-card");
@@ -900,12 +1099,112 @@
     showToast("Reset to original JSON");
   });
 
+  // NFC / 1-Tap Attendance Event Listeners
+  document.getElementById("checkinActionBtn").addEventListener("click", () => {
+    performCheckIn("1-Tap");
+    showToast("Checked in for today’s service!");
+  });
+
+  document.getElementById("partyPlusBtn").addEventListener("click", () => {
+    const profile = getMemberProfile();
+    const cur = parseInt(document.getElementById("partyCountVal").textContent, 10) || 1;
+    const next = Math.min(12, cur + 1);
+    profile.count = next;
+    saveMemberProfile(profile);
+    updateCurrentCheckIn({ count: next });
+  });
+
+  document.getElementById("partyMinusBtn").addEventListener("click", () => {
+    const profile = getMemberProfile();
+    const cur = parseInt(document.getElementById("partyCountVal").textContent, 10) || 1;
+    const next = Math.max(1, cur - 1);
+    profile.count = next;
+    saveMemberProfile(profile);
+    updateCurrentCheckIn({ count: next });
+  });
+
+  document.getElementById("toggleNameDrawerBtn").addEventListener("click", () => {
+    const drawer = document.getElementById("nameSaveDrawer");
+    drawer.classList.toggle("hidden");
+    if (!drawer.classList.contains("hidden")) {
+      const profile = getMemberProfile();
+      const inp = document.getElementById("memberNameInput");
+      inp.value = profile.name || "";
+      inp.focus();
+    }
+  });
+
+  document.getElementById("saveMemberNameBtn").addEventListener("click", () => {
+    const name = document.getElementById("memberNameInput").value.trim();
+    const profile = getMemberProfile();
+    profile.name = name;
+    saveMemberProfile(profile);
+    updateCurrentCheckIn({ name: name || "Anonymous Tap", isNamed: !!name });
+    document.getElementById("nameSaveDrawer").classList.add("hidden");
+    showToast(name ? `Saved! Next Sunday just tap NFC, ${name}.` : "Switched to Anonymous Tap");
+  });
+
+  document.getElementById("applyManualCountBtn").addEventListener("click", () => {
+    const log = getAttendanceLog();
+    log.manualCount = Math.max(0, parseInt(document.getElementById("editManualHeadcount").value, 10) || 0);
+    saveAttendanceLog(log);
+    renderAdminAttendance();
+    showToast("Attendance total updated!");
+  });
+
+  document.getElementById("simulateTapsBtn").addEventListener("click", () => {
+    const log = getAttendanceLog();
+    const samples = [
+      { id: "demo_1", name: "Rev. Sarah Hong", isNamed: true, count: 1, time: "9:42 AM", source: "NFC Auto-Tap" },
+      { id: "demo_2", name: "Tina Bolger", isNamed: true, count: 2, time: "9:49 AM", source: "NFC Auto-Tap" },
+      { id: "demo_3", name: "Anonymous Tap", isNamed: false, count: 1, time: "9:53 AM", source: "NFC Auto-Tap" },
+      { id: "demo_4", name: "Dan & Nancy Todora", isNamed: true, count: 2, time: "9:56 AM", source: "NFC Auto-Tap" },
+      { id: "demo_5", name: "Anonymous Tap", isNamed: false, count: 3, time: "9:59 AM", source: "NFC Auto-Tap" }
+    ];
+    samples.forEach((s) => {
+      if (!log.entries.some((e) => e.id === s.id)) log.entries.push(s);
+    });
+    saveAttendanceLog(log);
+    renderAdminAttendance();
+    showToast("Added 5 sample NFC taps (9 people)!");
+  });
+
+  document.getElementById("clearAttBtn").addEventListener("click", () => {
+    localStorage.removeItem(attendanceLogKey());
+    localStorage.removeItem(deviceCheckinKey());
+    renderAdminAttendance();
+    renderCheckinBar();
+    showToast("Cleared today’s check-ins");
+  });
+
+  document.getElementById("exportAttCsvBtn").addEventListener("click", () => {
+    const log = getAttendanceLog();
+    const rows = [["Service Date", "Name", "People Count", "Time", "Source"]];
+    log.entries.forEach((e) => {
+      rows.push([data.service.date, e.name, String(e.count), e.time, e.source]);
+    });
+    if (log.manualCount > 0) {
+      rows.push([data.service.date, "Manual Usher Headcount", String(log.manualCount), "-", "Manual"]);
+    }
+    const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${churchSlug}-attendance.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Attendance CSV downloaded!");
+  });
+
   // ==================== MULTI-CHURCH LOADER ====================
 
   async function init() {
     applyFontScale();
     const params = new URLSearchParams(window.location.search);
     let requestedSlug = (params.get("church") || "").trim().toLowerCase();
+    const requestedTab = (params.get("tab") || "").trim().toLowerCase();
+    const isNfcAutoTap = params.get("tap") === "1" || params.get("checkin") === "auto";
 
     try {
       if (!requestedSlug) {
@@ -928,6 +1227,17 @@
 
       notesInput.value = localStorage.getItem(notesKey()) || "";
       renderAll();
+
+      if (isNfcAutoTap) {
+        const added = performCheckIn("NFC Auto-Tap");
+        if (added) showToast("✓ Checked in automatically via NFC!");
+      } else {
+        renderCheckinBar();
+      }
+
+      if (requestedTab && ["home", "sermon", "hymns", "news", "family"].includes(requestedTab)) {
+        switchTab(requestedTab);
+      }
     } catch (err) {
       console.error(err);
       document.getElementById("loadErrorBanner").classList.remove("hidden");

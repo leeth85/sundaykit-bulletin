@@ -66,6 +66,42 @@
           </div>
         </div>
 
+        <!-- NFC / 1-Tap Attendance Check-In Bar -->
+        <div id="checkinBar" class="checkin-bar">
+          <div class="checkin-top">
+            <div class="checkin-status-text">
+              <span id="checkinIcon" class="checkin-icon"><i class="fa-solid fa-wifi"></i></span>
+              <div>
+                <strong id="checkinTitle">Sunday Attendance Check-In</strong>
+                <span id="checkinSub">Tap once — no form required</span>
+              </div>
+            </div>
+            <button id="checkinActionBtn" class="checkin-main-btn">Check In</button>
+          </div>
+
+          <!-- Shown once checked in -->
+          <div id="checkinControls" class="checkin-controls hidden">
+            <div class="party-stepper">
+              <span class="stepper-label">People with me:</span>
+              <button id="partyMinusBtn" type="button" class="step-btn" aria-label="Decrease count">−</button>
+              <strong id="partyCountVal">1</strong>
+              <button id="partyPlusBtn" type="button" class="step-btn" aria-label="Increase count">+</button>
+            </div>
+            <button id="toggleNameDrawerBtn" type="button" class="name-pill-btn">
+              <i class="fa-regular fa-user"></i> <span id="nameBtnLabel">Save My Name (1-time)</span>
+            </button>
+          </div>
+
+          <!-- Optional 1-time Name Save Drawer -->
+          <div id="nameSaveDrawer" class="name-drawer hidden">
+            <p class="name-drawer-hint">Save your name once — next Sunday, just tap NFC and you’re checked in automatically!</p>
+            <div class="name-drawer-row">
+              <input id="memberNameInput" type="text" placeholder="Your name (e.g., TK Lee)" />
+              <button id="saveMemberNameBtn" type="button" class="name-save-btn">Save</button>
+            </div>
+          </div>
+        </div>
+
         <!-- PWA Install Banner -->
         <div id="pwaBanner" class="pwa-banner">
           <div class="pwa-text">
@@ -304,6 +340,7 @@
         <!-- Admin Sub-Tabs -->
         <div class="admin-tabs" role="tablist">
           <button type="button" class="admin-tab-btn active" data-admin-tab="basics">Basics</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="attendance">Attendance</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="worship">Worship</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="word">Word &amp; Hymns</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="news">News</button>
@@ -339,7 +376,57 @@
             </div>
           </div>
 
-          <!-- TAB 2: ORDER OF WORSHIP -->
+          <!-- TAB 2: LIVE NFC ATTENDANCE & COLLECTED NAMES -->
+          <div id="admin-pane-attendance" class="admin-pane">
+            <div class="att-summary-grid">
+              <div class="att-stat-box att-stat-total">
+                <span class="att-stat-label">Total Today</span>
+                <strong id="attTotalNum">0</strong>
+              </div>
+              <div class="att-stat-box">
+                <span class="att-stat-label">NFC / Digital</span>
+                <strong id="attDigitalNum">0</strong>
+              </div>
+              <div class="att-stat-box">
+                <span class="att-stat-label">Manual Usher</span>
+                <strong id="attManualNum">0</strong>
+              </div>
+            </div>
+
+            <div class="admin-section">
+              <h4>Manual Headcount (Seniors / No Phone)</h4>
+              <div class="two-col" style="align-items: end;">
+                <label>Additional People Count
+                  <input id="editManualHeadcount" type="number" min="0" value="0" />
+                </label>
+                <button id="applyManualCountBtn" type="button" class="secondary-btn" style="margin-bottom: 8px;">Update Total</button>
+              </div>
+            </div>
+
+            <div class="admin-section">
+              <div class="card-header-row" style="margin-bottom: 8px;">
+                <h4 style="margin: 0;">Collected Names &amp; Taps</h4>
+                <button id="simulateTapsBtn" type="button" class="tiny-btn">+ Demo Taps</button>
+              </div>
+              <p class="field-hint">Members who save their name once appear by name automatically every Sunday. Others count as Anonymous Tap.</p>
+              <div id="collectedNamesList" class="collected-list"></div>
+              <div class="admin-secondary-row" style="margin-top: 10px;">
+                <button id="exportAttCsvBtn" type="button" class="secondary-btn" style="flex:1;">Export CSV</button>
+                <button id="clearAttBtn" type="button" class="ghost-btn danger-text">Clear Today</button>
+              </div>
+            </div>
+
+            <div class="admin-section">
+              <h4>NFC Sticker URL &amp; Google Sheets Sync</h4>
+              <p class="field-hint">Write this URL to your pew NFC stickers for instant auto check-in:</p>
+              <input id="nfcStickerUrlDisplay" type="text" readonly />
+              <label style="margin-top: 10px;">Google Sheets Webhook URL (optional, for multi-phone live sync)
+                <input id="editWebhookUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+              </label>
+            </div>
+          </div>
+
+          <!-- TAB 3: ORDER OF WORSHIP -->
           <div id="admin-pane-worship" class="admin-pane">
             <div class="admin-tip">
               Edit any item below — including <strong>Call to Worship</strong>, <strong>Breakthrough Prayer</strong>, <strong>Unison Prayer</strong>, and <strong>Benediction</strong>. For responsive readings, write one line per speaker starting with <code>L:</code>, <code>C:</code>, or <code>All:</code>.
