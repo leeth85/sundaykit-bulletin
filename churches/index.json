@@ -12,6 +12,12 @@
       "name": "Bethany of Fox Valley United Methodist Church",
       "city": "Aurora, IL",
       "plan": "free"
+    },
+    {
+      "slug": "grace-umc",
+      "name": "Grace United Methodist Church",
+      "city": "Belleville, WI",
+      "plan": "free"
     }
   ]
 }
