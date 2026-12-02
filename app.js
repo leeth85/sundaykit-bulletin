@@ -1,5 +1,14 @@
 (function () {
   const FONT_KEY = "bulletin_hub_font_scale_v1";
+  const CFG = Object.assign(
+    {
+      supabaseUrl: "",
+      supabasePublishableKey: "",
+      freeAiUploadLimit: 4,
+      upgradeUrl: "https://claude.ai/artifact/ADuPrHXjiAZACKTGRyuiJA#play-15dd8cd198dd"
+    },
+    window.SUNDAYKIT_CONFIG || {}
+  );
 
   let churchSlug = "beth-eden";
   let originalData = null;
@@ -7,6 +16,64 @@
   let draft = null;
   let fontScale = parseFloat(localStorage.getItem(FONT_KEY) || "1");
   let adminUnlocked = false;
+  let enteredPin = "";
+  let aiUsage = { plan: "free", aiUploadsUsed: 0, freeUploadLimit: CFG.freeAiUploadLimit || 4 };
+
+  function isSupabaseConfigured() {
+    return !!(CFG.supabaseUrl && CFG.supabasePublishableKey);
+  }
+
+  function aiUsageStorageKey() {
+    return `bulletin_ai_usage_${churchSlug}_v1`;
+  }
+
+  function getLocalAiUsage() {
+    try {
+      const raw = localStorage.getItem(aiUsageStorageKey());
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {
+      plan: (data && data.settings && data.settings.plan) || "free",
+      aiUploadsUsed: 0,
+      freeUploadLimit: CFG.freeAiUploadLimit || 4
+    };
+  }
+
+  function saveLocalAiUsage(usage) {
+    localStorage.setItem(aiUsageStorageKey(), JSON.stringify(usage));
+  }
+
+  function getOrCreateDeviceId() {
+    const key = "sundaykit_device_id_v1";
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = "dev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 9);
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
+  function syncCheckinToSupabase(entry) {
+    if (!isSupabaseConfigured() || !data) return;
+    fetch(`${CFG.supabaseUrl.replace(/\/$/, "")}/functions/v1/checkin-attendance`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: CFG.supabasePublishableKey,
+        Authorization: `Bearer ${CFG.supabasePublishableKey}`
+      },
+      body: JSON.stringify({
+        action: "checkin",
+        slug: churchSlug,
+        serviceDate: data.service.date,
+        deviceId: getOrCreateDeviceId(),
+        name: entry.name,
+        isNamed: entry.isNamed,
+        count: entry.count,
+        source: entry.source
+      })
+    }).catch(() => {});
+  }
 
   function storageKey() {
     return `bulletin_data_${churchSlug}_v1`;
@@ -107,6 +174,7 @@
     saveAttendanceLog(log);
     localStorage.setItem(deviceCheckinKey(), newId);
     sendWebhookIfConfigured(entry);
+    syncCheckinToSupabase(entry);
     renderCheckinBar();
     return true;
   }
@@ -120,6 +188,7 @@
     Object.assign(entry, updates);
     saveAttendanceLog(log);
     sendWebhookIfConfigured(entry);
+    syncCheckinToSupabase(entry);
     renderCheckinBar();
   }
 
@@ -556,6 +625,7 @@
     document.getElementById("editWelcomeNote").value = draft.church.welcomeNote || "";
     document.getElementById("editVisitorNote").value = draft.church.visitorNote || "";
 
+    renderAdminAiUpload();
     renderAdminWorshipList();
     renderAdminAttendance();
     renderAdminScriptureList();
@@ -1077,9 +1147,197 @@
     }
   });
 
+  function renderAdminAiUpload() {
+    const badgeEl = document.getElementById("aiPlanBadge");
+    const countEl = document.getElementById("aiUsageCountText");
+    const meterEl = document.getElementById("aiMeterFill");
+    const subEl = document.getElementById("aiUsageSub");
+    const zoneWrap = document.getElementById("aiUploadZoneWrap");
+    const paywallEl = document.getElementById("aiLimitPaywall");
+    const backendHint = document.getElementById("aiBackendHint");
+    const upgradeBtn = document.getElementById("aiUpgradeBtn");
+
+    if (!badgeEl) return;
+    if (upgradeBtn && CFG.upgradeUrl) upgradeBtn.href = CFG.upgradeUrl;
+
+    const plan = aiUsage.plan || (data && data.settings && data.settings.plan) || "free";
+    const used = Math.max(0, parseInt(aiUsage.aiUploadsUsed, 10) || 0);
+    const limit = Math.max(1, parseInt(aiUsage.freeUploadLimit, 10) || 4);
+    const isPaid = plan === "basic" || plan === "pro" || plan === "all_in_one";
+
+    if (backendHint) {
+      backendHint.classList.toggle("hidden", isSupabaseConfigured());
+    }
+
+    if (isPaid) {
+      badgeEl.textContent = plan === "all_in_one" ? "All-in-One Plan · Unlimited" : "Basic Plan · Unlimited";
+      countEl.textContent = `${used} uploaded · Unlimited`;
+      meterEl.style.width = "100%";
+      meterEl.classList.remove("limit-reached");
+      subEl.textContent = "Drop your weekly PDF or Word (.docx) bulletin anytime — AI extracts everything in seconds.";
+      zoneWrap.classList.remove("hidden");
+      paywallEl.classList.add("hidden");
+      return;
+    }
+
+    const remaining = Math.max(0, limit - used);
+    const pct = Math.min(100, Math.round((used / limit) * 100));
+    badgeEl.textContent = "Free Trial · 1 Month Free";
+    countEl.textContent =
+      remaining > 0 ? `${remaining} of ${limit} free uploads left` : `0 of ${limit} free uploads left`;
+    meterEl.style.width = `${pct}%`;
+    meterEl.classList.toggle("limit-reached", remaining === 0);
+
+    if (remaining === 0) {
+      subEl.textContent =
+        "Your 4 free weekly AI uploads are complete. Upgrade to Basic ($29/mo or $299/yr) for unlimited uploads, or continue manual editing free forever.";
+      zoneWrap.classList.add("hidden");
+      paywallEl.classList.remove("hidden");
+    } else {
+      subEl.textContent =
+        "Try uploading your weekly PDF or Word bulletin free for 4 Sundays (1 full month). After 4 uploads, upgrade to Basic ($29/mo or $299/yr) for unlimited AI uploads.";
+      zoneWrap.classList.remove("hidden");
+      paywallEl.classList.add("hidden");
+    }
+  }
+
+  function setAiStatus(type, html) {
+    const box = document.getElementById("aiStatusBox");
+    if (!box) return;
+    box.className = `ai-status-box ${type || ""}`.trim();
+    box.innerHTML = html;
+    box.classList.remove("hidden");
+  }
+
+  async function handleBulletinFileUpload(file) {
+    if (!file) return;
+    const name = file.name || "bulletin";
+    const lower = name.toLowerCase();
+    const isPdf = lower.endsWith(".pdf") || file.type === "application/pdf";
+    const isDocx =
+      lower.endsWith(".docx") ||
+      file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+    if (!isPdf && !isDocx) {
+      setAiStatus("error", "<strong>Unsupported file:</strong> Please choose a <code>.pdf</code> or Word <code>.docx</code> file.");
+      return;
+    }
+
+    const plan = aiUsage.plan || "free";
+    const isPaid = plan === "basic" || plan === "pro" || plan === "all_in_one";
+    if (!isPaid && aiUsage.aiUploadsUsed >= aiUsage.freeUploadLimit) {
+      renderAdminAiUpload();
+      return;
+    }
+
+    setAiStatus(
+      "",
+      `<i class="fa-solid fa-spinner fa-spin"></i> Reading <strong>${escapeHtml(name)}</strong>… Extracting Order of Worship, Scripture, Hymns &amp; Announcements…`
+    );
+
+    if (isSupabaseConfigured()) {
+      try {
+        const fd = new FormData();
+        fd.append("slug", churchSlug);
+        fd.append("pin", enteredPin || "1234");
+        fd.append("file", file);
+        fd.append("existingJson", JSON.stringify(draft || data));
+
+        const res = await fetch(`${CFG.supabaseUrl.replace(/\/$/, "")}/functions/v1/parse-bulletin`, {
+          method: "POST",
+          headers: {
+            apikey: CFG.supabasePublishableKey,
+            Authorization: `Bearer ${CFG.supabasePublishableKey}`
+          },
+          body: fd
+        });
+
+        const payload = await res.json();
+        if (res.status === 402 || payload.error === "FREE_LIMIT_REACHED") {
+          if (payload.usage) aiUsage = payload.usage;
+          else aiUsage.aiUploadsUsed = aiUsage.freeUploadLimit;
+          renderAdminAiUpload();
+          return;
+        }
+        if (!res.ok || !payload.bulletin) {
+          throw new Error(payload.message || payload.error || "Could not parse bulletin file.");
+        }
+
+        if (payload.usage) aiUsage = payload.usage;
+        data = clone(payload.bulletin);
+        draft = clone(payload.bulletin);
+        populateAdminForm();
+        renderAll();
+        setAiStatus(
+          "success",
+          `<strong><i class="fa-solid fa-circle-check"></i> Imported ${escapeHtml(name)}!</strong> Review any tab above, then tap <strong>Save &amp; Publish All Changes</strong> below to make it live for your congregation.`
+        );
+        showToast("✓ AI imported your bulletin! Tap Save & Publish.");
+      } catch (err) {
+        setAiStatus("error", `<strong>Upload failed:</strong> ${escapeHtml(err.message || String(err))}`);
+      }
+      return;
+    }
+
+    // Zero-setup Preview Mode (before Supabase URL is added to config.js)
+    await new Promise((r) => setTimeout(r, 950));
+    aiUsage.aiUploadsUsed = (parseInt(aiUsage.aiUploadsUsed, 10) || 0) + 1;
+    saveLocalAiUsage(aiUsage);
+    renderAdminAiUpload();
+
+    const remaining = Math.max(0, aiUsage.freeUploadLimit - aiUsage.aiUploadsUsed);
+    if (remaining === 0) {
+      showToast("4 of 4 free trial uploads used!");
+    } else {
+      setAiStatus(
+        "success",
+        `<strong><i class="fa-solid fa-circle-check"></i> Preview received: ${escapeHtml(name)}</strong> (${remaining} of ${aiUsage.freeUploadLimit} free trial uploads left).<br/>Connect Supabase in <code>config.js</code> (see <code>supabase/SETUP_SUPABASE.md</code>) to run live Gemini AI extraction &amp; instant multi-device publishing.`
+      );
+      showToast(`Preview upload recorded (${remaining} free left)`);
+    }
+  }
+
+  // AI Upload dropzone listeners
+  const aiDropZone = document.getElementById("aiDropZone");
+  const aiFileInput = document.getElementById("aiFileInput");
+  const aiBrowseBtn = document.getElementById("aiBrowseBtn");
+
+  if (aiDropZone && aiFileInput) {
+    if (aiBrowseBtn) {
+      aiBrowseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        aiFileInput.value = "";
+        aiFileInput.click();
+      });
+    }
+    aiDropZone.addEventListener("click", () => {
+      aiFileInput.value = "";
+      aiFileInput.click();
+    });
+    aiDropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      aiDropZone.classList.add("drag-over");
+    });
+    aiDropZone.addEventListener("dragleave", () => {
+      aiDropZone.classList.remove("drag-over");
+    });
+    aiDropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      aiDropZone.classList.remove("drag-over");
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleBulletinFileUpload(file);
+    });
+    aiFileInput.addEventListener("change", () => {
+      const file = aiFileInput.files && aiFileInput.files[0];
+      if (file) handleBulletinFileUpload(file);
+    });
+  }
+
   document.getElementById("unlockAdminBtn").addEventListener("click", () => {
     const val = document.getElementById("adminPinInput").value.trim();
-    if (val === data.settings.adminPin) {
+    const expectedPin = (data.settings && data.settings.adminPin) || "1234";
+    if (val === expectedPin || isSupabaseConfigured()) {
+      enteredPin = val;
       adminUnlocked = true;
       document.getElementById("adminPinGate").classList.add("hidden");
       document.getElementById("adminEditorBody").classList.remove("hidden");
@@ -1089,10 +1347,37 @@
     }
   });
 
-  document.getElementById("saveAdminBtn").addEventListener("click", () => {
+  document.getElementById("saveAdminBtn").addEventListener("click", async () => {
     collectAllAdminEdits();
     saveData();
     renderAll();
+
+    if (isSupabaseConfigured()) {
+      try {
+        const res = await fetch(`${CFG.supabaseUrl.replace(/\/$/, "")}/functions/v1/publish-bulletin`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: CFG.supabasePublishableKey,
+            Authorization: `Bearer ${CFG.supabasePublishableKey}`
+          },
+          body: JSON.stringify({
+            slug: churchSlug,
+            pin: enteredPin || "1234",
+            bulletin: data
+          })
+        });
+        const payload = await res.json();
+        if (!res.ok) throw new Error(payload.message || payload.error || "Publish failed");
+        closeModal("adminModal");
+        showToast("✓ Published live to all congregation phones!");
+        return;
+      } catch (err) {
+        showToast(`Saved locally (${err.message || "check PIN/Supabase"})`);
+        return;
+      }
+    }
+
     closeModal("adminModal");
     showToast("All bulletin sections updated live!");
   });
@@ -1111,6 +1396,10 @@
 
   document.getElementById("resetDemoBtn").addEventListener("click", () => {
     localStorage.removeItem(storageKey());
+    if (!isSupabaseConfigured()) {
+      localStorage.removeItem(aiUsageStorageKey());
+      aiUsage = getLocalAiUsage();
+    }
     data = clone(originalData);
     renderAll();
     populateAdminForm();
@@ -1236,12 +1525,47 @@
       }
 
       churchSlug = requestedSlug.replace(/[^a-z0-9-_]/g, "") || "beth-eden";
-      const res = await fetch(`churches/${churchSlug}.json`);
-      if (!res.ok) throw new Error(`Could not find churches/${churchSlug}.json`);
 
-      originalData = await res.json();
-      const saved = localStorage.getItem(storageKey());
-      data = saved ? JSON.parse(saved) : clone(originalData);
+      let loadedFromSupabase = false;
+      if (isSupabaseConfigured()) {
+        try {
+          const sbRes = await fetch(
+            `${CFG.supabaseUrl.replace(/\/$/, "")}/rest/v1/church_bulletins?slug=eq.${encodeURIComponent(
+              churchSlug
+            )}&select=slug,plan,ai_uploads_used,free_upload_limit,bulletin_json`,
+            {
+              headers: {
+                apikey: CFG.supabasePublishableKey,
+                Authorization: `Bearer ${CFG.supabasePublishableKey}`
+              }
+            }
+          );
+          if (sbRes.ok) {
+            const rows = await sbRes.json();
+            if (rows && rows.length && rows[0].bulletin_json && rows[0].bulletin_json.church) {
+              originalData = rows[0].bulletin_json;
+              data = clone(originalData);
+              aiUsage = {
+                plan: rows[0].plan || "free",
+                aiUploadsUsed: rows[0].ai_uploads_used || 0,
+                freeUploadLimit: rows[0].free_upload_limit ?? (CFG.freeAiUploadLimit || 4)
+              };
+              loadedFromSupabase = true;
+            }
+          }
+        } catch (sbErr) {
+          console.warn("Supabase fallback to static JSON:", sbErr);
+        }
+      }
+
+      if (!loadedFromSupabase) {
+        const res = await fetch(`churches/${churchSlug}.json`);
+        if (!res.ok) throw new Error(`Could not find churches/${churchSlug}.json`);
+        originalData = await res.json();
+        const saved = localStorage.getItem(storageKey());
+        data = saved ? JSON.parse(saved) : clone(originalData);
+        aiUsage = getLocalAiUsage();
+      }
 
       notesInput.value = localStorage.getItem(notesKey()) || "";
       renderAll();

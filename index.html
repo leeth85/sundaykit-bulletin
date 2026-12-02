@@ -344,7 +344,8 @@
       <div id="adminEditorBody" class="modal-body admin-body-wrap hidden">
         <!-- Admin Sub-Tabs -->
         <div class="admin-tabs" role="tablist">
-          <button type="button" class="admin-tab-btn active" data-admin-tab="basics">Basics</button>
+          <button type="button" class="admin-tab-btn active" data-admin-tab="upload"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Upload</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="basics">Basics</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="attendance">Attendance</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="worship">Worship</button>
           <button type="button" class="admin-tab-btn" data-admin-tab="word">Word &amp; Hymns</button>
@@ -353,8 +354,81 @@
         </div>
 
         <div class="admin-scroll-area">
+          <!-- TAB 0: AI PDF / WORD UPLOAD (4 FREE WEEKLY TRIALS -> $29/MO) -->
+          <div id="admin-pane-upload" class="admin-pane active">
+            <div class="ai-usage-card">
+              <div class="ai-usage-top">
+                <span id="aiPlanBadge" class="ai-plan-badge">Free Trial · 1 Month Free</span>
+                <span id="aiUsageCountText" class="ai-usage-count">4 of 4 free uploads left</span>
+              </div>
+              <div class="ai-meter-track" aria-hidden="true">
+                <div id="aiMeterFill" class="ai-meter-fill" style="width: 0%"></div>
+              </div>
+              <p id="aiUsageSub" class="ai-usage-sub">
+                Try uploading your weekly PDF or Word bulletin free for 4 Sundays (1 full month). After 4 uploads, upgrade to Basic ($29/mo or $299/yr) for unlimited AI uploads.
+              </p>
+            </div>
+
+            <!-- Upload Dropzone (hidden when free limit reached) -->
+            <div id="aiUploadZoneWrap">
+              <div id="aiDropZone" class="ai-dropzone" tabindex="0" role="button" aria-label="Upload PDF or Word bulletin">
+                <input id="aiFileInput" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" />
+                <div class="ai-drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="ai-drop-title">Drop your PDF or Word (.docx) bulletin here</div>
+                <p class="ai-drop-sub">SundayKit AI reads your Order of Worship, Scripture, Hymns, News &amp; Teams in ~20 seconds</p>
+                <button id="aiBrowseBtn" type="button" class="primary-btn">
+                  <i class="fa-solid fa-file-arrow-up"></i> Choose PDF or Word File
+                </button>
+              </div>
+
+              <div id="aiStatusBox" class="ai-status-box hidden"></div>
+
+              <div id="aiBackendHint" class="ai-backend-hint">
+                <i class="fa-solid fa-circle-info"></i>
+                <span><strong>Preview Mode:</strong> Drop any PDF/Word file to preview the 4-Sunday free trial flow. Add your Supabase URL in <code>config.js</code> to activate live Gemini AI parsing &amp; real-time sync.</span>
+              </div>
+            </div>
+
+            <!-- Paywall Card (shown once all 4 free uploads are used on Free plan) -->
+            <div id="aiLimitPaywall" class="ai-paywall-card hidden">
+              <div class="ai-paywall-badge">4 FREE WEEKLY UPLOADS COMPLETED</div>
+              <h4>Ready for Unlimited 1-Click Weekly Bulletins?</h4>
+              <p class="ai-paywall-lead">
+                You’ve used all <strong>4 free AI uploads</strong> (1 full month). Upgrade anytime to keep dropping your Friday PDF or Word file in seconds:
+              </p>
+              <div class="ai-tier-box">
+                <div class="ai-tier-row">
+                  <div class="ai-tier-info">
+                    <strong>Basic (Unlimited AI Uploads)</strong>
+                    <span>Unlimited PDF/Word uploads · Custom branding · Past archive</span>
+                  </div>
+                  <div class="ai-tier-price">
+                    <strong>$29/mo</strong>
+                    <span>or $299/yr (Save $49)</span>
+                  </div>
+                </div>
+                <div class="ai-tier-row ai-tier-featured">
+                  <div class="ai-tier-info">
+                    <strong>All-in-One (Most Popular)</strong>
+                    <span>Basic + Visitor Welcoming · Prayer inbox · 50% off NFC kits</span>
+                  </div>
+                  <div class="ai-tier-price">
+                    <strong>$49/mo</strong>
+                    <span>or $499/yr (Save $89)</span>
+                  </div>
+                </div>
+              </div>
+              <a id="aiUpgradeBtn" href="https://claude.ai/artifact/ADuPrHXjiAZACKTGRyuiJA#play-15dd8cd198dd" target="_blank" rel="noopener" class="primary-btn full-width" style="text-decoration:none;margin-top:12px;">
+                <i class="fa-solid fa-crown"></i> Upgrade to Basic ($29/mo)
+              </a>
+              <p class="ai-manual-note">
+                Manual editing in the other Admin tabs (Basics, Worship, Word &amp; Hymns, News, Family) remains <strong>100% free forever</strong>.
+              </p>
+            </div>
+          </div>
+
           <!-- TAB 1: BASICS -->
-          <div id="admin-pane-basics" class="admin-pane active">
+          <div id="admin-pane-basics" class="admin-pane">
             <div class="admin-section">
               <h4>This Sunday’s Basics</h4>
               <label>Sunday Date <input id="editDate" type="text" /></label>
@@ -555,6 +629,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden">Bulletin updated!</div>
 
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
