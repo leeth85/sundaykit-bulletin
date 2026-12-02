@@ -43,9 +43,9 @@ When the user uploads a church bulletin PDF (or Word/text) in **any new Antigrav
 
 ## Business Tiers Built Into the Template
 
-- **Free ($0):** Basic digital bulletin + full 5-tab Pastor Quick Admin (`Basics`, `Worship`, `Word & Hymns`, `News`, `Family`) + Privacy toggles (`showPrayers`, `showGiving`) + `Powered by` footer.
-- **Basic / Done-For-You ($29/mo):** Pastor emails Friday PDF -> updated via `churches/<slug>.json` in 5 minutes + custom branding (`showPoweredBy: false`) + Past Bulletins archive.
-- **All-in-One ($49/mo):** Adds interactive Connect Card / 4-Week Visitor Welcoming, Prayer Request inbox, and Event RSVP modules.
+- **Free ($0):** Basic digital bulletin + full 6-tab Pastor Quick Admin (`Basics`, `Attendance`, `Worship`, `Word & Hymns`, `News`, `Family`) + Privacy toggles (`showPrayers`, `showGiving`) + `Powered by SundayKit` footer.
+- **Basic / Done-For-You ($29/mo or $299/yr — Save $49):** Pastor emails Friday PDF -> updated via `churches/<slug>.json` in 5 minutes + custom branding (`showPoweredBy: false`) + Past Bulletins archive.
+- **All-in-One ($49/mo or $499/yr — Save $89):** Adds interactive Connect Card / 4-Week Visitor Welcoming, Prayer Request inbox, Event RSVP modules, and 50% off Custom NFC Pew Sticker Kits on annual billing.
 
 ---
 
