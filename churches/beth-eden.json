@@ -3,6 +3,7 @@
     "slug": "beth-eden",
     "name": "Beth Eden United Methodist Church",
     "shortName": "Beth Eden UMC",
+    "logo": "assets/umc-cross-and-flame.svg",
     "themeColor": "#284734",
     "themeColorDark": "#1d3526",
     "address": "3201 Huffman Blvd., Rockford, IL 61103",

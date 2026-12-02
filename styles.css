@@ -95,6 +95,38 @@ body {
 .cross-flame {
   color: var(--accent);
   font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.umc-logo-img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.church-info-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.church-info-head h2 {
+  margin-bottom: 0;
+}
+
+.info-church-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-church-logo .umc-logo-img {
+  height: 36px;
 }
 
 .brand-name {

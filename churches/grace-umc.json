@@ -3,6 +3,7 @@
     "slug": "grace-umc",
     "name": "Grace United Methodist Church",
     "shortName": "Grace UMC",
+    "logo": "assets/umc-cross-and-flame.svg",
     "themeColor": "#3C5A52",
     "themeColorDark": "#2A413B",
     "address": "246 W Pearl Street, Belleville, WI 53508",

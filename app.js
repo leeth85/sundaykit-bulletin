@@ -298,10 +298,28 @@
       });
   }
 
+  function resolveChurchLogo(church) {
+    if (church && church.logo) return church.logo;
+    const combined = `${(church && church.name) || ""} ${(church && church.shortName) || ""}`;
+    if (/\bUMC\b|United Methodist/i.test(combined)) {
+      return "assets/umc-cross-and-flame.svg";
+    }
+    return "";
+  }
+
   function renderAll() {
     applyChurchTheme();
 
-    // Header
+    // Header & Logo
+    const logoUrl = resolveChurchLogo(data.church);
+    const logoMarkup = logoUrl
+      ? `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(data.church.shortName || data.church.name)} logo" class="umc-logo-img" />`
+      : `<i class="fa-solid fa-church"></i>`;
+    const headerLogoEl = document.getElementById("headerChurchLogo");
+    if (headerLogoEl) headerLogoEl.innerHTML = logoMarkup;
+    const infoLogoEl = document.getElementById("infoChurchLogo");
+    if (infoLogoEl) infoLogoEl.innerHTML = logoUrl ? logoMarkup : "";
+
     document.getElementById("headerChurchName").textContent = data.church.shortName;
     document.getElementById("headerDate").textContent = data.service.date;
 
