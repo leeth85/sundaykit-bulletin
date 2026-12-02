@@ -1,0 +1,403 @@
+{
+  "church": {
+    "slug": "bethany-fox-valley",
+    "name": "Bethany of Fox Valley United Methodist Church",
+    "shortName": "Bethany of Fox Valley UMC",
+    "themeColor": "#4A2C6D",
+    "themeColorDark": "#331D4E",
+    "address": "2200 Ridge Ave., Aurora, IL 60504",
+    "phone": "630.851.8010",
+    "phoneHref": "tel:6308518010",
+    "website": "www.bfvumc.org",
+    "websiteHref": "https://www.bfvumc.org",
+    "email": "info@bfvumc.org",
+    "facebook": "facebook.com/bethanyfoxvalley",
+    "mission": "Ministers: All Members — Called as a connectional people to put our faith into action through daily acts of love, kindness, and grace.",
+    "vision": "We hope that you find strength, renewal, and a sense of peace going through the coming week.",
+    "visitorNote": "We are glad that you joined us this morning in worship. We hope that you find strength, renewal, and a sense of peace going through the coming week.",
+    "welcomeNote": "Welcome to Bethany of Fox Valley UMC!\nWe are glad that you joined us this morning in worship.\n\n* Indicates that worshippers are to stand if able.\nCongregational responses are in bold print."
+  },
+  "settings": {
+    "plan": "free",
+    "adminPin": "1234",
+    "showPrayers": true,
+    "showGiving": true,
+    "showAttendance": true,
+    "showPoweredBy": true
+  },
+  "service": {
+    "date": "November 29, 2026",
+    "season": "1ST SUNDAY OF ADVENT",
+    "occasion": "1st Sunday of Advent · Baptism of Peyton Alena Whitt & Quinn Monroe Whitt",
+    "sermonTitle": "Are We Prepared?",
+    "preacher": "Rev. Sang Hun Han",
+    "scriptureRef": "Matthew 24:36-44 (NIV)",
+    "scriptureReader": "Jacquee Lawrence",
+    "worshipTimeBadge": "Advent 1",
+    "timeSummary": "Children’s Church 9:20 AM · Adult Small Group (Loyal Leaders) 10:15 AM"
+  },
+  "scriptures": [
+    {
+      "reference": "Matthew 24:36-44 (NIV) — The Day and Hour Unknown",
+      "verses": [
+        {
+          "num": "36",
+          "text": "“But about that day or hour no one knows, not even the angels in heaven, nor the Son, but only the Father."
+        },
+        {
+          "num": "37",
+          "text": "As it was in the days of Noah, so it will be at the coming of the Son of Man."
+        },
+        {
+          "num": "38",
+          "text": "For in the days before the flood, people were eating and drinking, marrying and giving in marriage, up to the day Noah entered the ark;"
+        },
+        {
+          "num": "39",
+          "text": "and they knew nothing about what would happen until the flood came and took them all away. That is how it will be at the coming of the Son of Man."
+        },
+        {
+          "num": "40",
+          "text": "Two men will be in the field; one will be taken and the other left."
+        },
+        {
+          "num": "41",
+          "text": "Two women will be grinding with a hand mill; one will be taken and the other left."
+        },
+        {
+          "num": "42",
+          "text": "“Therefore keep watch, because you do not know on what day your Lord will come."
+        },
+        {
+          "num": "43",
+          "text": "But understand this: If the owner of the house had known at what time of night the thief was coming, he would have kept watch and would not have let his house be broken into."
+        },
+        {
+          "num": "44",
+          "text": "So you also must be ready, because the Son of Man will come at an hour when you do not expect him."
+        }
+      ]
+    }
+  ],
+  "worshipOrder": [
+    {
+      "title": "Prelude",
+      "detail": "“Light the Candle”",
+      "leader": "John Kwon"
+    },
+    {
+      "title": "Greetings",
+      "leader": "Pastor Sang Hun Han"
+    },
+    {
+      "title": "Announcements",
+      "leader": "Jacquee Lawrence",
+      "jumpTab": "news",
+      "jumpLabel": "News ›"
+    },
+    {
+      "title": "Advent Candle Lighting",
+      "leader": "Jacquee Lawrence & Mary Wolf",
+      "detail": "Jacquee Lawrence and Mary Wolf will light the first advent candle of the season. Mary and Jacquee are two of our legacy members from “Old Bethany”. Mary was but one-year old when her parents moved to Illinois and she has been attending Bethany ever since. Jacquee was invited to VBS by a classmate when she was 11-years old, and from then on, she was hooked! Other legacy members still living include Pat Korthauer, Barb Cobb, Marion Tippit, Betty Washburn and Gail Renner."
+    },
+    {
+      "title": "Advent Song",
+      "detail": "“Advent Song” · TFWS #2090",
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Opening Hymn",
+      "detail": "“Come, Thou Long-Expected Jesus” · UMH #196",
+      "stand": true,
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Call to Worship",
+      "leader": "Jacquee Lawrence",
+      "stand": true,
+      "responsive": [
+        { "role": "L", "text": "Prepare the way of the Lord" },
+        { "role": "C", "text": "God’s Kingdom has drawn near." },
+        { "role": "L", "text": "Prepare the way of peace." },
+        { "role": "C", "text": "God’s salvation is at hand." },
+        { "role": "L", "text": "Prepare the way of righteousness." },
+        { "role": "C", "text": "God’s Spirit moves among us." },
+        { "role": "L", "text": "Prepare the way of the Lord." },
+        { "role": "C", "text": "Blessed is the one who comes in the name of the Lord." }
+      ]
+    },
+    {
+      "title": "Passing Peace of Christ",
+      "detail": "“O How He Loves You and Me” · TFWS #2108",
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "Children’s Message",
+      "leader": "Jacquee Lawrence"
+    },
+    {
+      "title": "Baptism",
+      "detail": "Peyton Alena Whitt, Quinn Monroe Whitt"
+    },
+    {
+      "title": "Joys and Concerns"
+    },
+    {
+      "title": "Silent Prayer & Pastoral Prayer"
+    },
+    {
+      "title": "The Lord’s Prayer",
+      "detail": "(Screen)"
+    },
+    {
+      "title": "Contemplation Hymn",
+      "detail": "“Lead Me, Guide Me” · TFWS #2214 (Repeat)",
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Scripture Reading",
+      "detail": "Matthew 24:36-44 (NIV)",
+      "leader": "Jacquee Lawrence",
+      "stand": true,
+      "responsive": [
+        { "role": "L", "text": "This is the Word of Life for all the people of God." },
+        { "role": "C", "text": "Thanks be to God." }
+      ],
+      "jumpTab": "sermon",
+      "jumpLabel": "Read ›"
+    },
+    {
+      "title": "Offering Our Gifts to God’s Service",
+      "detail": "Give online at www.bfvumc.org/online-giving, scan the QR code, or mail to Bethany of Fox Valley UMC, 2200 Ridge Ave., Aurora, IL 60504."
+    },
+    {
+      "title": "Offertory Anthem",
+      "detail": "“Fantasie-Impromptu” (F. Chopin)",
+      "leader": "John Kwon"
+    },
+    {
+      "title": "*Doxology",
+      "detail": "“Praise God, from Whom All Blessings Flow” · UMH #95",
+      "stand": true,
+      "unison": "Praise God, from whom all blessings flow; praise him, all creatures here below; praise him above, ye heavenly host; praise Father, Son, and Holy Ghost. Amen.",
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Prayer of Dedication",
+      "stand": true,
+      "unison": "Gracious God, help us remember that all belongs to you. Take these offerings and use them for your glory. Take our lives, and use us, always and everywhere, for your glory. In Christ’s name, Amen."
+    },
+    {
+      "title": "Message",
+      "detail": "“Are We Prepared?”",
+      "leader": "Pastor Sang Hun Han",
+      "jumpTab": "sermon",
+      "jumpLabel": "Sermon ›"
+    },
+    {
+      "title": "*Closing Hymn",
+      "detail": "“We’ve a Story to Tell to the Nations” · UMH #569",
+      "stand": true,
+      "jumpTab": "hymns",
+      "jumpLabel": "Hymns ›"
+    },
+    {
+      "title": "*Benediction",
+      "leader": "Pastor Sang Hun Han",
+      "stand": true
+    },
+    {
+      "title": "*Postlude",
+      "detail": "Excerpt from “Gloria” (John Rutter)",
+      "leader": "John Kwon",
+      "stand": true
+    }
+  ],
+  "hymns": [
+    {
+      "slot": "Advent Song",
+      "title": "Advent Song",
+      "hymnal": "TFWS #2090",
+      "leaders": "Advent Candle Lighting",
+      "lyrics": "Light the Advent candle, one: now the waiting has begun;\nwe have started on our way, time to think of Christmas day.\n\nRefrain: Candle, candle, burning bright, shining in the cold\nwinter night; candle, candle, burning bright, fill our hearts\nwith Christmas light."
+    },
+    {
+      "slot": "Opening Hymn",
+      "title": "Come, Thou Long-Expected Jesus",
+      "hymnal": "UMH #196",
+      "leaders": "Congregation",
+      "lyrics": "1. Come, thou long expected Jesus, born to set thy people free;\nfrom our fears and sins release us, let us find our rest in thee.\nIsrael's strength and consolation, hope of all the earth thou art;\ndear desire of every nation, joy of every longing heart.\n\n2. Born thy people to deliver, born a child and yet a King,\nborn to reign in us forever, now thy gracious kingdom bring.\nBy thine own eternal spirit rule in all our hearts alone;\nby thine all sufficient merit, raise us to thy glorious throne."
+    },
+    {
+      "slot": "Passing Peace of Christ",
+      "title": "O How He Loves You and Me",
+      "hymnal": "TFWS #2108",
+      "leaders": "Congregation",
+      "lyrics": "O how he loves you and me! O how he loves you and me!\nHe gave his life. What more could he give? O how he loves you;\nO how he loves me; O how he loves you and me!"
+    },
+    {
+      "slot": "Contemplation Hymn",
+      "title": "Lead Me, Guide Me",
+      "hymnal": "TFWS #2214",
+      "leaders": "Congregation (Repeat)",
+      "lyrics": "Lead me, guide me, along the way, for if you lead me, I cannot stray;\nLord, let me walk each day with thee. Lead me, O Lord, lead me.\n(Repeat)"
+    },
+    {
+      "slot": "Offertory Anthem",
+      "title": "Fantasie-Impromptu",
+      "hymnal": "F. Chopin",
+      "leaders": "John Kwon, Music Director",
+      "lyrics": "Special instrumental offertory anthem performed by John Kwon."
+    },
+    {
+      "slot": "Doxology",
+      "title": "Praise God, from Whom All Blessings Flow",
+      "hymnal": "UMH #95",
+      "leaders": "Congregation",
+      "lyrics": "Praise God, from whom all blessings flow; praise him, all creatures\nhere below; praise him above, ye heavenly host; praise Father,\nSon, and Holy Ghost. Amen."
+    },
+    {
+      "slot": "Closing Hymn",
+      "title": "We’ve a Story to Tell to the Nations",
+      "hymnal": "UMH #569",
+      "leaders": "Congregation",
+      "lyrics": "1. We've a story to tell to the nations, that shall turn their hearts to\nthe right, a story of truth and mercy, a story of peace and light, a\nstory of peace and light.\n\n*Refrain: For the darkness shall turn to dawning, and the dawning\nto noonday bright; and Christ's great kingdom shall come on earth,\nthe kingdom of love and light.\n\n2. We've a song to be sung to the nations, that shall lift their hearts\nto the Lord, a song that shall conquer evil and shatter the spear\nand sword, and shatter the spear and sword. *\n\n3. We've a message to give to the nations, that the Lord who\nreigneth above hath sent us his Son to save us, and show us that\nGod is love, and show us that God is love. *"
+    }
+  ],
+  "weeklySchedule": [
+    {
+      "day": "SUNDAY 11/29/2026",
+      "subtitle": "1st Sunday of Advent",
+      "items": [
+        "9:20 AM — Children’s Church",
+        "10:15 AM — Adult Small Group: Loyal Leaders Class",
+        "Final Sunday for Change for Change coin collection",
+        "Advent “Straws” of Kindness begins in the narthex"
+      ]
+    },
+    {
+      "day": "THURSDAY 12/03/2026",
+      "items": [
+        "10:00 AM — Advent Book Study with Pastor Sang (Adam Hamilton’s The Journey, Walking the Road to Bethlehem — 3 weeks)"
+      ]
+    },
+    {
+      "day": "SUNDAY 12/06/2026",
+      "subtitle": "2nd Sunday of Advent",
+      "items": [
+        "9:20 AM — Children’s Church",
+        "10:15 AM — Adult Small Group: Loyal Leaders Class",
+        "Angel Tree unwrapped gifts due (in a bag with tag attached)",
+        "Change for Change coin-count guessing opens"
+      ]
+    },
+    {
+      "day": "SUNDAY 12/13/2026",
+      "subtitle": "3rd Sunday of Advent",
+      "items": [
+        "Cookie Exchange with Hope Church (sign up on narthex bulletin board)",
+        "Change for Change winner announced"
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "title": "Altar Flowers — In Memory of Antje Brandon",
+      "body": "This week’s altar flowers are in memory of Antje Brandon, who passed away on November 17, 2026. We give thanks to God for Antje’s life and the many ways she touched the lives of those around her. If you would like to post memories, share condolences, pictures, etc., please visit https://www.legacy.com/legacy/antje-brandon."
+    },
+    {
+      "title": "Advent Book Study (Starts Dec. 3rd)",
+      "body": "For three weeks, starting Thursday, December 3rd at 10am, Pastor Sang will be discussing Adam Hamilton’s The Journey, Walking the Road to Bethlehem. You can still join! Books are available online."
+    },
+    {
+      "title": "Change for Change — Final Sunday!",
+      "body": "This is the final Sunday to place your coins into the “change machine”. Next week you will have an opportunity to guess how many coins turned into dollars. The winner will be announced on Dec 13th. Who will win the prize? All proceeds will be used for Bethany Missions."
+    },
+    {
+      "title": "Advent “Straws” of Kindness",
+      "body": "This Advent, our congregation will prepare our hearts—and our church manger—for the arrival of Christ! As a connectional people called to put our faith into action, we invite everyone to help build a soft bed for Baby Jesus through daily acts of love, kindness, and grace. Starting today, you will find an empty manger in the narthex alongside a basket of paper strips. Then, each Sunday, write a good deed or act of kindness that you completed that week on the strip of paper, and place it in the manger. Week by week, watch our collective hands and feet of Christ transform into a warm welcome for the Prince of Peace."
+    },
+    {
+      "title": "Angel Tree (Due Sunday, Dec. 6th)",
+      "body": "There are still tags available on the Angel Tree to benefit AID (Association for Individual Development). Please be sure and sign the page on the clipboard indicating which tag you have chosen. Bring your unwrapped gifts in a bag with the tag attached by Sunday, December 6th. Not all items have to be newly purchased. Thank you."
+    },
+    {
+      "title": "Calling All Bakers! — Cookie Exchange (Dec. 13th)",
+      "body": "We are teaming up with Hope Church for a cookie exchange on December 13th. Detailed information and a sign-up sheet is on the bulletin board in the narthex. Sign up today!"
+    }
+  ],
+  "thankYous": [
+    "We give thanks to God for the life of Antje Brandon and the many ways she touched the lives of those around her.",
+    "Thank you to our “Old Bethany” legacy members — Mary Wolf, Jacquee Lawrence, Pat Korthauer, Barb Cobb, Marion Tippit, Betty Washburn, and Gail Renner — for their faithful heritage.",
+    "Thank you to everyone supporting the Angel Tree for AID, Change for Change for Bethany Missions, and Advent “Straws” of Kindness."
+  ],
+  "worshipTeams": {
+    "thisWeekLabel": "Saints in Action · Nov 29, 2026",
+    "thisWeek": [
+      { "role": "Worship Leader", "name": "Jacquee Lawrence" },
+      { "role": "Advent Readers", "name": "Jacquee Lawrence & Mary Wolf" },
+      { "role": "Greeters", "name": "Bonni Pear & Louise Hari" },
+      { "role": "Ushers", "name": "Charles Bibbs & Don Stern" }
+    ],
+    "nextWeekLabel": "Children & Worship Tech · Nov 29, 2026",
+    "nextWeek": [
+      { "role": "Children’s Message", "name": "Jacquee Lawrence" },
+      { "role": "In-Service Slide Operator", "name": "Ken & Jacquee Lawrence" },
+      { "role": "Online Worship", "name": "Dorothea Rynearson or Christine Pommier" },
+      { "role": "PowerPoint Preparer", "name": "Jacquee Lawrence & Christine Pommier" }
+    ]
+  },
+  "celebrations": {
+    "birthdays": [
+      { "name": "Not listed in bulletin this week", "date": "—" }
+    ],
+    "anniversaries": "Baptisms Today: Peyton Alena Whitt & Quinn Monroe Whitt"
+  },
+  "prayers": {
+    "healing": [
+      "Joys & Concerns shared during worship"
+    ],
+    "sympathy": [
+      "Family & friends of Antje Brandon (passed away November 17, 2026) — Altar flowers today are in her memory. Post memories & condolences at https://www.legacy.com/legacy/antje-brandon."
+    ],
+    "assistedLiving": [
+      "Shared during Silent & Pastoral Prayer — contact info@bfvumc.org to add a prayer request"
+    ]
+  },
+  "attendance": {
+    "date": "November 22, 2026 (61 In-Person · 3 Online)",
+    "worship": 64,
+    "sundaySchoolTeachers": 0,
+    "sundaySchoolStudents": 0
+  },
+  "giving": {
+    "date": "November 2026 (11/1 – 11/22)",
+    "items": [
+      { "label": "Weekly Offering (11/22 · 61 in-person, 3 online)", "amount": "$3,182" },
+      { "label": "Weekly Offering (11/15 · 49 in-person, 3 online)", "amount": "$3,785" },
+      { "label": "Weekly Offering (11/8 · 61 in-person, 5 online)", "amount": "$3,646" },
+      { "label": "Weekly Offering (11/1 · 41 in-person)", "amount": "$8,152" },
+      { "label": "Joash Offering (11/1)", "amount": "$1,120" },
+      { "label": "2026 Apportionment Allocation", "amount": "$26,305" },
+      { "label": "Apportionment Paid Through August", "amount": "$5,425" },
+      { "label": "Online Giving", "amount": "www.bfvumc.org/online-giving" }
+    ],
+    "total": "$19,885 (Nov 1–22 Offerings)"
+  },
+  "staff": [
+    { "role": "Pastor", "name": "Rev. Sang Hun Han (630.851.8010 ext. 2 · crosshsh55@bfvumc.org)" },
+    { "role": "Director of Administrative Ministries", "name": "Christine Pommier (630.851.8010 ext. 1 · info@bfvumc.org)" },
+    { "role": "Music Director", "name": "John Kwon (yoahn4piano@gmail.com)" },
+    { "role": "Handbell Choir", "name": "Sherry Allen (sherryamail@gmail.com)" },
+    { "role": "Children’s Music Director & Sunday School Supt.", "name": "Joni Javier (708-224-9004)" },
+    { "role": "Education Chair", "name": "Bonni Pear (pearbonni@gmail.com)" },
+    { "role": "Youth Ministry", "name": "Melanie Bomersback (mbomersback2017@gmail.com)" },
+    { "role": "Live Worship Technician", "name": "Dorothea Rynearson (dcrynearson@gmail.com)" },
+    { "role": "Web Master", "name": "Gwen Daniels (gwendelyndaniels@gmail.com)" }
+  ]
+}

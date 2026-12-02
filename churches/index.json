@@ -6,6 +6,12 @@
       "name": "Beth Eden United Methodist Church",
       "city": "Rockford, IL",
       "plan": "free"
+    },
+    {
+      "slug": "bethany-fox-valley",
+      "name": "Bethany of Fox Valley United Methodist Church",
+      "city": "Aurora, IL",
+      "plan": "free"
     }
   ]
 }
