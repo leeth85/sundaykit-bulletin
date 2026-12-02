@@ -14,8 +14,8 @@
     "facebook": "Grace UMC Belleville",
     "mission": "A congregation of worship, committed to serving Christ within the church, community and world.",
     "vision": "Joining our voices with God’s restoration song and living in partnership with God and one another as we work for the flourishing of all God’s creation.",
-    "visitorNote": "Welcome to Grace United Methodist Church in Belleville! We are glad you are worshipping with us today. Please stay for fellowship time after the service.",
-    "welcomeNote": "Welcome to Grace United Methodist Church!\nWe are glad to gather with you in worship today.\n\nCongregational responses in the Call to Worship and Scripture Reading are shown in bold print."
+    "visitorNote": "Welcome to Grace United Methodist Church in Belleville! We are glad you are worshipping with us this 1st Sunday of Advent. Please stay for fellowship time after the service.",
+    "welcomeNote": "Welcome to Grace United Methodist Church!\nWe are glad to gather with you on this 1st Sunday of Advent.\n\nCongregational responses in the Call to Worship and Scripture Reading are shown in bold print."
   },
   "settings": {
     "plan": "free",
@@ -26,13 +26,13 @@
     "showPoweredBy": true
   },
   "service": {
-    "date": "November 22, 2026",
-    "season": "REIGN OF CHRIST · THANKSGIVING",
-    "occasion": "Creation in Christ · Thanksgiving Sunday",
-    "sermonTitle": "Creation in Christ: You Are Salt for the Earth",
+    "date": "November 29, 2026",
+    "season": "1ST SUNDAY OF ADVENT · HOPE",
+    "occasion": "1st Sunday of Advent · Hope",
+    "sermonTitle": "Restoration Song 1: Restore Us, O God",
     "preacher": "Pastor Jinkyoung You",
     "scriptureRef": "Acts 17:22–28",
-    "scriptureReader": "Martha Nelson",
+    "scriptureReader": "Bennette Harris",
     "worshipTimeBadge": "10:30 AM",
     "timeSummary": "10:30 AM Sunday Worship (Nov 1 – Apr 30) · 9:00 AM (May 1 – Oct 31)"
   },
@@ -79,11 +79,16 @@
     },
     {
       "title": "Prelude",
-      "leader": "Judy Moe, Keyboard"
+      "leader": "Susan Harris, Keyboard"
+    },
+    {
+      "title": "Advent Candle Lighting & Reading",
+      "detail": "First Sunday of Advent — Hope",
+      "leader": "Cox Family"
     },
     {
       "title": "Call to Worship",
-      "leader": "Martha Nelson",
+      "leader": "Bennette Harris",
       "responsive": [
         { "role": "L", "text": "Let us gather to bless the Creator," },
         { "role": "C", "text": "who in Christ through the Spirit has made all things visible and invisible." },
@@ -124,7 +129,7 @@
     {
       "title": "Scripture Reading",
       "detail": "Acts 17:22–28",
-      "leader": "Martha Nelson",
+      "leader": "Bennette Harris",
       "responsive": [
         { "role": "L", "text": "The word of God for the people of God." },
         { "role": "C", "text": "Thanks be to God." }
@@ -134,13 +139,16 @@
     },
     {
       "title": "Sermon",
-      "detail": "“Creation in Christ: You Are Salt for the Earth”",
+      "detail": "“Restoration Song 1: Restore Us, O God”",
       "leader": "Pastor Jinkyoung You",
       "jumpTab": "sermon",
       "jumpLabel": "Sermon ›"
     },
     {
-      "title": "Offering and Doxology",
+      "title": "Offertory Prayer"
+    },
+    {
+      "title": "Doxology and Presentation of Our Tithes and Gifts",
       "detail": "“Praise God, From Whom All Blessings Flow” · UMH #94",
       "unison": "Praise God, from whom all blessings flow; praise God, all creatures here below: Alleluia! Alleluia! Praise God, the source of all our gifts! Praise Jesus Christ, whose power uplifts! Praise the Spirit, Holy Spirit! Alleluia! Alleluia! Alleluia!",
       "jumpTab": "hymns",
@@ -148,18 +156,19 @@
     },
     {
       "title": "Closing Hymn",
-      "detail": "“Bring Forth the Kingdom” · TFWS #2190",
+      "detail": "“Savior, Like a Shepherd Lead Us” · UMH #381",
       "jumpTab": "hymns",
       "jumpLabel": "Hymns ›"
     },
     {
       "title": "Benediction",
       "leader": "Pastor Jinkyoung You",
-      "unison": "Go now to embrace the world as it is—a panoply of power and delight. You are the salt of the earth. Keep your flavor. Go in peace as tender keepers of all Creation. Amen."
+      "unison": "May God bless you with hope that cuts through despair, that we may join our voices with God’s restoration song and live in partnership with God and one another as we work for the flourishing of all God’s creation. Amen."
     },
     {
       "title": "Postlude",
-      "leader": "Judy Moe, Keyboard"
+      "detail": "“Of the Father’s Love Begotten” — 13th Century Plainsong / Carter",
+      "leader": "Susan Harris, Keyboard"
     }
   ],
   "hymns": [
@@ -167,7 +176,7 @@
       "slot": "Opening Hymn",
       "title": "Sing Praise to God Who Reigns Above",
       "hymnal": "UMH #126",
-      "leaders": "Congregation · Keyboard: Judy Moe",
+      "leaders": "Congregation · Keyboard: Susan Harris",
       "lyrics": "1. Sing praise to God who reigns above, the God of all creation,\nthe God of power, the God of love, the God of our salvation.\nWith healing balm my soul is filled and every faithless murmur stilled:\nTo God all praise and glory.\n\n2. The Lord is never far away, but through all grief distressing,\nan ever-present help and stay, our peace and joy and blessing.\nAs with a mother’s tender hand, God gently leads the chosen band:\nTo God all praise and glory.\n\n3. Thus, all my toilsome way along, I sing aloud thy praises,\nthat earth may hear the grateful song my voice unwearied raises.\nBe joyful in the Lord, my heart, both soul and body bear your part:\nTo God all praise and glory.\n\n4. Let all who name Christ’s holy name give God all praise and glory;\nlet all who own his power proclaim aloud the wondrous story!\nCast each false idol from its throne, for Christ is Lord, and Christ alone:\nTo God all praise and glory."
     },
     {
@@ -186,21 +195,13 @@
     },
     {
       "slot": "Closing Hymn",
-      "title": "Bring Forth the Kingdom",
-      "hymnal": "TFWS #2190 · by Marty Haugen",
+      "title": "Savior, Like a Shepherd Lead Us",
+      "hymnal": "UMH #381",
       "leaders": "Congregation",
-      "lyrics": "Please follow along in The Faith We Sing (#2190) or on the sanctuary screen."
+      "lyrics": "1. Savior, like a shepherd lead us, much we need thy tender care;\nin thy pleasant pastures feed us, for our use thy folds prepare.\nBlessed Jesus, blessed Jesus! Thou hast bought us, thine we are.\nBlessed Jesus, blessed Jesus! Thou hast bought us, thine we are.\n\n2. We are thine, thou dost befriend us, be the guardian of our way;\nkeep thy flock, from sin defend us, seek us when we go astray.\nBlessed Jesus, blessed Jesus! Hear, O hear us when we pray.\nBlessed Jesus, blessed Jesus! Hear, O hear us when we pray.\n\n3. Thou hast promised to receive us, poor and sinful though we be;\nthou hast mercy to relieve us, grace to cleanse and power to free.\nBlessed Jesus, blessed Jesus! We will early turn to thee.\nBlessed Jesus, blessed Jesus! We will early turn to thee.\n\n4. Early let us seek thy favor, early let us do thy will;\nblessed Lord and only Savior, with thy love our bosoms fill.\nBlessed Jesus, blessed Jesus! Thou hast loved us, love us still.\nBlessed Jesus, blessed Jesus! Thou hast loved us, love us still."
     }
   ],
   "weeklySchedule": [
-    {
-      "day": "SUNDAY 11/22/2026",
-      "subtitle": "Reign of Christ · Thanksgiving Sunday",
-      "items": [
-        "10:30 AM — Sunday Worship (“Creation in Christ: You Are Salt for the Earth”)",
-        "Fellowship Time following worship (Host: Peggy Meyer)"
-      ]
-    },
     {
       "day": "SUNDAY 11/29/2026",
       "subtitle": "1st Sunday of Advent · Hope",
@@ -208,6 +209,14 @@
         "10:30 AM — Sunday Worship (“Restoration Song 1: Restore Us, O God”)",
         "Advent Candle Lighting & Reading: Cox Family",
         "Fellowship Time following worship (Host: Janice Hindson)"
+      ]
+    },
+    {
+      "day": "SUNDAY 12/06/2026",
+      "subtitle": "2nd Sunday of Advent",
+      "items": [
+        "10:30 AM — Sunday Worship",
+        "Fellowship Time following worship"
       ]
     }
   ],
@@ -221,30 +230,22 @@
       "body": "1) Empower adults to be successful in their new homes in the United States by learning English, becoming employed, and supporting their children's education. 2) Support children and youth success by helping them learn English, achieve in school, and culturally, socially, and emotionally adjust to life in the US. 3) Build upon program success to strengthen programmatic capacity and develop enhanced evaluation methods. 4) Strengthen resource mobilization strategies by further diversifying funding sources. 5) Continue to build and strengthen the network of support for the community."
     },
     {
-      "title": "Next Sunday (Nov 29) — 1st Sunday of Advent: Hope",
-      "body": "Join us as we begin Advent with Pastor Jinkyoung You’s sermon “Restoration Song 1: Restore Us, O God.” The Cox family will lead the Advent candle lighting and reading. Closing Hymn: “Savior, Like a Shepherd Lead Us” (#381). Postlude: “Of the Father’s Love Begotten” (13th Century Plainsong/Carter)."
+      "title": "Advent Worship Series — Hope",
+      "body": "Today we begin the season of Advent with Pastor Jinkyoung You’s message, “Restoration Song 1: Restore Us, O God.” Thank you to the Cox family for leading today’s Advent candle lighting and reading."
     },
     {
-      "title": "Advent Benediction Preview (Nov 29)",
-      "body": "“May God bless you with hope that cuts through despair, that we may join our voices with God’s restoration song and live in partnership with God and one another as we work for the flourishing of all God’s creation. Amen.”"
+      "title": "Fellowship Time After Worship",
+      "body": "Please stay after worship for refreshments and warm conversation hosted by Janice Hindson."
     }
   ],
   "thankYous": [
-    "Thank you to Peggy Meyer for hosting fellowship time on November 22, and Janice Hindson for hosting on November 29.",
-    "Thank you to our worship volunteers, musicians (Judy Moe & Susan Harris), and visual presentation team (Chris Vande Kolk).",
+    "Thank you to the Cox family for leading today’s Advent candle lighting and reading.",
+    "Thank you to Janice Hindson for hosting fellowship time today, and to Bennette Harris, Jim Slagle, Susan Harris, and Chris Vande Kolk for serving in worship.",
     "Thank you to everyone supporting November Melodies of Compassion for RISSE (Refugee and Immigration Support, Advance #3021057)."
   ],
   "worshipTeams": {
-    "thisWeekLabel": "This Week · Nov 22, 2026",
+    "thisWeekLabel": "This Week · Nov 29, 2026 (Advent 1 · Hope)",
     "thisWeek": [
-      { "role": "Worship Leader", "name": "Pastor Jinkyoung You" },
-      { "role": "Reader", "name": "Martha Nelson" },
-      { "role": "Greeter", "name": "Doug Nelson" },
-      { "role": "Keyboard", "name": "Judy Moe" },
-      { "role": "Fellowship", "name": "Peggy Meyer" }
-    ],
-    "nextWeekLabel": "Next Week · Nov 29, 2026 (Advent 1 · Hope)",
-    "nextWeek": [
       { "role": "Worship Leader", "name": "Pastor Jinkyoung You" },
       { "role": "Reader", "name": "Bennette Harris" },
       { "role": "Greeter", "name": "Jim Slagle" },
@@ -252,6 +253,14 @@
       { "role": "Visual Presentation", "name": "Chris Vande Kolk" },
       { "role": "Fellowship", "name": "Janice Hindson" },
       { "role": "Advent Candle Lighting", "name": "Cox Family" }
+    ],
+    "nextWeekLabel": "Previous Week · Nov 22, 2026",
+    "nextWeek": [
+      { "role": "Worship Leader", "name": "Pastor Jinkyoung You" },
+      { "role": "Reader", "name": "Martha Nelson" },
+      { "role": "Greeter", "name": "Doug Nelson" },
+      { "role": "Keyboard", "name": "Judy Moe" },
+      { "role": "Fellowship", "name": "Peggy Meyer" }
     ]
   },
   "celebrations": {
@@ -268,7 +277,7 @@
     "assistedLiving": []
   },
   "attendance": {
-    "date": "November 22, 2026",
+    "date": "November 29, 2026",
     "worship": 0,
     "sundaySchoolTeachers": 0,
     "sundaySchoolStudents": 0
@@ -283,7 +292,7 @@
   "staff": [
     { "role": "Pastor", "name": "Rev. Jinkyoung You" },
     { "role": "Church Office", "name": "gumcadmn@gmail.com · (608) 239-5249" },
-    { "role": "Keyboardists", "name": "Judy Moe & Susan Harris" },
+    { "role": "Keyboardists", "name": "Susan Harris & Judy Moe" },
     { "role": "Visual Presentation", "name": "Chris Vande Kolk" }
   ]
 }
