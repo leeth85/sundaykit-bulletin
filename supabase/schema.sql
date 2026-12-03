@@ -9,7 +9,7 @@ revoke all on schema private from public, anon, authenticated;
 
 -- 1. Publicly readable church bulletins (sanitized JSON, never includes adminPin)
 create table if not exists public.church_bulletins (
-  slug text primary key check (slug ~ '^[a-z0-9][a-z0-9-_]{1,60}$'),
+  slug text primary key check (slug ~ '^[a-z0-9][a-z0-9_-]{1,60}$'),
   plan text not null default 'free' check (plan in ('free', 'basic', 'all_in_one')),
   ai_uploads_used integer not null default 0 check (ai_uploads_used >= 0),
   free_upload_limit integer not null default 4 check (free_upload_limit >= 0),
@@ -29,6 +29,7 @@ create policy "Public read church bulletins"
 
 -- Explicit grant for Data API read only (mutations go through PIN-verified Edge Functions)
 grant select on public.church_bulletins to anon, authenticated;
+grant all on public.church_bulletins to service_role;
 
 -- 2. Private admin credentials (never exposed over PostgREST Data API)
 create table if not exists private.church_admin_secrets (
@@ -39,6 +40,8 @@ create table if not exists private.church_admin_secrets (
 
 alter table private.church_admin_secrets enable row level security;
 revoke all on private.church_admin_secrets from public, anon, authenticated;
+grant usage on schema private to service_role;
+grant all on private.church_admin_secrets to service_role;
 
 -- 3. Real-time NFC / 1-Tap attendance check-ins (no direct anon SELECT so member names stay private)
 create table if not exists public.church_attendance (
@@ -59,6 +62,7 @@ create index if not exists idx_church_attendance_lookup
 
 alter table public.church_attendance enable row level security;
 revoke all on public.church_attendance from public, anon, authenticated;
+grant all on public.church_attendance to service_role;
 
 -- 4. AI Upload audit log (tracks each PDF/Word conversion per church)
 create table if not exists private.ai_upload_logs (
@@ -74,6 +78,7 @@ create index if not exists idx_ai_upload_logs_church
 
 alter table private.ai_upload_logs enable row level security;
 revoke all on private.ai_upload_logs from public, anon, authenticated;
+grant all on private.ai_upload_logs to service_role;
 
 -- Helper: Seed initial churches (optional — Edge Functions also auto-seed on first publish)
 -- Example:
