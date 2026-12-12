@@ -1190,12 +1190,12 @@
 
     if (remaining === 0) {
       subEl.textContent =
-        "Your 4 free weekly AI uploads are complete. Upgrade to Basic ($29/mo or $299/yr) for unlimited uploads, or continue manual editing free forever.";
+        "Your 4 free weekly AI uploads are complete. Upgrade to Auto Upload ($29/mo) for unlimited uploads, or continue manual editing free forever.";
       zoneWrap.classList.add("hidden");
       paywallEl.classList.remove("hidden");
     } else {
       subEl.textContent =
-        "Try uploading your weekly PDF or Word bulletin free for 4 Sundays (1 full month). After 4 uploads, upgrade to Basic ($29/mo or $299/yr) for unlimited AI uploads.";
+        "Try uploading your weekly PDF or Word bulletin free for 4 Sundays (1 full month). After 4 uploads, upgrade to Auto Upload ($29/mo) for unlimited AI uploads.";
       zoneWrap.classList.remove("hidden");
       paywallEl.classList.add("hidden");
     }
