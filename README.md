@@ -36,7 +36,7 @@ When the user uploads a church bulletin PDF (or Word/text) in **any new Antigrav
    - Set `settings.plan` to `"free"` (shows subtle `Powered by` footer) or `"pro"` (hides footer).
    - Default `settings.adminPin` is `"1234"` unless the user specifies another PIN.
 3. **Register the new church** by adding an entry to `churches/index.json`.
-4. **Update weekly PDFs (Done-For-You $29/mo workflow):**
+4. **Update weekly PDFs (done-for-you workflow):**
    - Simply replace the weekly fields inside `churches/<slug>.json` (keep church contact info, staff, mission, and recurring prayers intact unless changed in the new PDF).
 
 ---
@@ -44,8 +44,8 @@ When the user uploads a church bulletin PDF (or Word/text) in **any new Antigrav
 ## Business Tiers Built Into the Template
 
 - **Free ($0):** Basic digital bulletin + full 6-tab Pastor Quick Admin (`Basics`, `Attendance`, `Worship`, `Word & Hymns`, `News`, `Family`) + Privacy toggles (`showPrayers`, `showGiving`) + `Powered by SundayKit` footer.
-- **Basic / Done-For-You ($29/mo or $299/yr — Save $49):** Pastor emails Friday PDF -> updated via `churches/<slug>.json` in 5 minutes + custom branding (`showPoweredBy: false`) + Past Bulletins archive.
-- **All-in-One ($49/mo or $499/yr — Save $89):** Adds interactive Connect Card / 4-Week Visitor Welcoming, Prayer Request inbox, Event RSVP modules, and 50% off Custom NFC Pew Sticker Kits on annual billing.
+- **Today's SundayKit, Free ($0):** phone and print bulletins from a PDF, worship slides and a weekly email, at https://sundaykit-platform.vercel.app/
+- **Today's SundayKit, Plus ($20/mo or $200/yr):** adds the church's own photos and removes the SundayKit line. The old $29 and $49 plans are no longer offered here.
 
 ---
 

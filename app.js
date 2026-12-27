@@ -5,7 +5,7 @@
       supabaseUrl: "",
       supabasePublishableKey: "",
       freeAiUploadLimit: 4,
-      upgradeUrl: "https://claude.ai/artifact/ADuPrHXjiAZACKTGRyuiJA#play-15dd8cd198dd"
+      upgradeUrl: "https://sundaykit-platform.vercel.app/"
     },
     window.SUNDAYKIT_CONFIG || {}
   );
@@ -1190,12 +1190,12 @@
 
     if (remaining === 0) {
       subEl.textContent =
-        "Your 4 free weekly AI uploads are complete. Upgrade to Basic ($29/mo or $299/yr) for unlimited uploads, or continue manual editing free forever.";
+        "Your 4 free weekly AI uploads are complete. Keep editing here by hand for free, or use today’s SundayKit, where phone and print bulletins are free.";
       zoneWrap.classList.add("hidden");
       paywallEl.classList.remove("hidden");
     } else {
       subEl.textContent =
-        "Try uploading your weekly PDF or Word bulletin free for 4 Sundays (1 full month). After 4 uploads, upgrade to Basic ($29/mo or $299/yr) for unlimited AI uploads.";
+        "Try uploading your weekly PDF or Word bulletin free for 4 Sundays (1 full month). After 4 uploads, keep editing here by hand, or use today’s SundayKit, where phone and print bulletins are free.";
       zoneWrap.classList.remove("hidden");
       paywallEl.classList.add("hidden");
     }
